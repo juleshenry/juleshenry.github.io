@@ -358,7 +358,7 @@ It matters because mathematics is not engineering. The question "what is the tru
 
 Galactic algorithms are the astronomer's telescope pointed at the foundations of computation. We will never travel to a quasar, but knowing it exists changes our understanding of the universe. Similarly, we will never run these algorithms on actual inputs, but knowing they exist changes our understanding of what multiplication *is*. In 2019 the telescope showed what looked like the edge. In 2026 it shows more sky.
 
-## The Punchline
+## Two Kinds of $n \log n$
 
 Kolmogorov looked at schoolbook multiplication and saw $n^2$: a grid of partial products, rigid and inescapable. Karatsuba looked at the same grid and saw that some cells were redundant. Toom and Cook saw that the grid was really a polynomial, and a polynomial is pinned down by its values at a handful of points. Schönhage and Strassen saw that the polynomial was really a signal, and signals can be decomposed into frequencies. Harvey and van der Hoeven saw that the signal lived in a multi-dimensional space whose geometry could be exploited to eliminate every last bit of overhead.
 
@@ -366,9 +366,9 @@ And then, by OpenAI's account, a machine looked at what was left, the bare sweep
 
 Each generation looked at the *same object*, the product of two integers, and saw deeper structure. The number didn't change. Our eyes did. This time the eyes were not ours.
 
-It is tempting to end by saying that sorting and multiplication were the same thing all along. They are not. Sorting has a floor because somebody proved one. Multiplication has only ever had a ceiling, and for sixty-six years the ceiling has done nothing but come down: $n^2$, $n^{1.585}$, $n^{1+\varepsilon}$, $n \log n \log \log n$, $n \log n$, and now a hair below. More than one of those was mistaken for the floor. Each turned out to be a description of the best idea available at the time.
+Until 2026 it was reasonable to posit a deeper connection between sorting and multiplication: sorting had a proved $\Omega(n \log n)$, multiplication a conjectured one, and mergesort and the FFT obey the same recurrence. But sorting is the more totalizing operation, and what it operates on is information. Its input could be any of $n!$ arrangements, and its output is a total order, with every element placed relative to every other. A comparison sort has to find out which arrangement it holds, at one bit per comparison, so it makes at least $\log_2(n!) = \Theta(n \log n)$ of them. However the work is organized, that much has to be learned.
 
-That is the lesson. $n \log n$ was never a fact about multiplication. It was a fact about 2019.
+Multiplication has no such unknown. Both factors are in plain sight and the product is a fixed function of them, so there is nothing to find out, only arithmetic and transport: combining bits and getting them to the right place on the tape. That cost depends on how the work is organized, and for sixty-six years better organization has brought it down: $n^2$, $n^{1.585}$, $n^{1+\varepsilon}$, $n \log n \log \log n$, $n \log n$, and now, if the preprint holds, a hair below. More than one of those was mistaken for a floor. Sorting's $n \log n$ is the amount a comparison sort must learn; multiplication's was the cost of the best method known.
 
 ---
 
