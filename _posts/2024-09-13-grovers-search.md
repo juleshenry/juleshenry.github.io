@@ -11,209 +11,165 @@ kind: explainer
 
 # The Key-Ring Problem
 
-You find a key-ring on the ground. $N$ keys, one door, no labels. What do you do? You try every last one. In the worst case, you try all $N$. On average, about $\frac{N}{2}$. No cleverness saves you here; any classical strategy for searching an unstructured collection requires on the order of $N$ tries.
+You have a ring of $N$ unlabeled keys and one door. The only strategy is to try them: $N$ attempts in the worst case, about $\frac{N}{2}$ on average. This is **unstructured search**: find the one item out of $N$ that passes a test, with nothing to go on but the test itself. No classical strategy beats order $N$ tests.
 
-This is the problem of **searching an unsorted database**. Given $N$ items, find the one that satisfies some property. Classically, there is nothing faster than brute force.
+The popular account of quantum computing says it tries every key at once. It does not. A quantum computer can hold all $N$ keys in superposition, but looking at that superposition returns one key at random, which is no better than guessing. What it offers instead is a state made of **amplitudes**, and amplitudes, unlike probabilities, can cancel. The right sequence of operations makes the wrong answers cancel and the right one accumulate *before* you look.
 
-The popular story about quantum computers is that they "try every key at once." That story is wrong: if a quantum computer simply held all $N$ keys in superposition and you looked, you would get a *random* key, no better than grabbing one off the ring blindfolded. What a quantum computer actually offers is subtler. Its state is a vector of **amplitudes**, amplitudes can cancel one another, and with the right sequence of operations you can make the wrong answers cancel and the right one pile up *before* you look. In 1996, Lov Grover showed that this trick finds the needle in the haystack using only $O(\sqrt{N})$ queries. For a million items, that is about 800 queries instead of 1,000,000. Bennett, Bernstein, Brassard and Vazirani had already proved that no quantum algorithm can do better, so Grover's result is optimal.
+In 1996 Lov Grover showed how to do this for unstructured search in about $\frac{\pi}{4}\sqrt{N}$ tests: 785 for a million keys, where a classical search expects to need half a million. Bennett, Bernstein, Brassard and Vazirani had already proved that no quantum algorithm can do better than order $\sqrt{N}$, so Grover's algorithm is optimal.
 
-Herein we build your understanding of Grover's algorithm from the ground up. If you have taken Calculus 1 through 3 and have seen matrices and dot products, you have all the prerequisites. Everything else, we build together. By the end, you will understand not only *why* the algorithm works, but *why it must be stopped at the right moment*. No classical search algorithm has that property, and it is one of the strangest things in computer science.
-
-**The road ahead.** A calculus warm-up that plants the key picture. Then the vocabulary, built in order: amplitudes, kets, bras, ket-bras, Hilbert space, unitaries, the Hadamard gate. Then the algorithm itself, which turns out to be two mirrors and a circle. Then the $\sqrt{N}$, and finally the overshoot.
+This post derives the algorithm from vectors, matrices and dot products; no quantum mechanics is assumed. The order is: a warm-up picture, the notation, the algorithm (two mirrors and a circle), and then what the circle implies. That is the $\sqrt{N}$, and the fact that the algorithm has to be stopped on time, because running it longer makes it worse.
 
 ---
 
-# The Calculus Bridge: Rotation as Repeated Small Kicks
+# Warm-Up: Rotation by Repeated Kicks
 
-Before we touch any quantum mechanics, here is the geometric intuition that makes the whole thing click. No qubits required. Just calculus.
+The whole algorithm reduces to one picture, and the picture needs no quantum mechanics.
 
-## Euler's Method Recap
+A unit vector starts at a small angle $\theta$ above the horizontal axis. Each *kick* rotates it by $2\theta$ toward vertical. After $k$ kicks it sits at angle $(2k+1)\theta$, and it is vertical when
 
-In Calculus you learned to solve differential equations like $\frac{dy}{dx} = f(x, y)$ numerically using **Euler's method**: start at a known point, take a small step in the direction of the derivative, repeat.
+$$(2k+1)\theta = \frac{\pi}{2} \implies k \approx \frac{\pi}{4\theta}$$
 
-Each step is an approximation. The point to hold on to is that with a fixed step size, the *number* of steps decides where you end up:
+If $\theta \approx \frac{1}{\sqrt{N}}$, that is about $\frac{\pi}{4}\sqrt{N}$ kicks. Because the kicks have a fixed size, the count that reaches vertical is known in advance, and every kick beyond it carries the vector *past* vertical. Additional work then makes the alignment worse.
 
-- **Too few steps**: you have not reached the target yet.
-- **Just right**: you land close to the target.
-- **Too many steps**: you walk straight **past** it.
-
-If each step is $h$, then after $k$ steps you have traveled approximately $kh$ in total. To stop at a particular point, you have to know when to stop. Overshoot is not a bug in your code; it is what happens when you keep taking steps of a fixed size.
-
-## Rotation on a Circle
-
-Now consider a different scenario: you have a vector starting nearly horizontal, and you want to rotate it to point straight up (vertical). Suppose each "kick" rotates the vector by a small angle $2\theta$.
-
-After $k$ kicks, the vector has rotated by $2k\theta$ total. You want the total rotation to be $\frac{\pi}{2}$ (a quarter turn, from horizontal to vertical):
-
-$$2k\theta \approx \frac{\pi}{2} \implies k \approx \frac{\pi}{4\theta}$$
-
-If the angle $\theta$ is small, say $\theta \approx \frac{1}{\sqrt{N}}$, then you need about $\frac{\pi}{4}\sqrt{N}$ kicks. Keep kicking past that sweet spot and the vector **rotates past vertical**, pointing away from the target. The alignment gets *worse* the more work you do.
-
-This is **exactly** what Grover's algorithm does. Each iteration is a small angular kick, rotating a quantum state vector toward the solution. The "vector pointing up" represents having found the answer. And just like a stepper that takes too many steps, if you take too many kicks, the vector overshoots and the probability of finding the answer actually decreases.
-
-We will return to this picture in full force once we have the quantum vocabulary to make it precise. Keep it in your head: a vector on a circle, being kicked toward vertical, one small rotation at a time.
+In Grover's algorithm the vector is the quantum state, vertical is the answer, and one iteration is one kick. The rest of the post shows why.
 
 ---
 
-# Quantum Vocabulary, From Zero
+# Quantum Vocabulary
 
-This section introduces the mathematical language of quantum computing. Each concept is motivated by *why you need it*, defined precisely, and connected back to mathematics you already know from Calc 1-3. The order matters: each step uses only the steps before it. If something feels dense, keep reading: the payoff is in the algorithm itself, and these tools will serve you well beyond this post.
+The notation, in dependency order: each item uses only the ones before it.
 
-## Step 0: From Probabilities to Amplitudes
+## Amplitudes
 
-**Why you need this**: This is the one genuinely new idea in quantum computing. Everything else is linear algebra you already know.
+A classical machine in one of $N$ unknown states is described by a **probability vector** $(p_0, p_1, \dots, p_{N-1})$: non-negative entries that sum to 1.
 
-Suppose a classical machine is in one of $N$ states, but you are unsure which. You describe your uncertainty with a **probability vector** $(p_0, p_1, \dots, p_{N-1})$: every entry is non-negative and they sum to 1.
-
-A quantum machine is described instead by an **amplitude vector** $(a_0, a_1, \dots, a_{N-1})$. Three differences:
+A quantum machine is described by an **amplitude vector** $(a_0, a_1, \dots, a_{N-1})$, which differs in three ways:
 
 1. Amplitudes can be **negative** (and in general complex).
-2. The probability of seeing outcome $x$ when you look is the **square**: $P(x) = \lvert a_x \rvert^2$.
-3. So the constraint is $\sum_x \lvert a_x \rvert^2 = 1$: the vector has **length 1**. Quantum states live on a sphere, not on a simplex.
+2. Looking at the machine gives outcome $x$ with probability $P(x) = \lvert a_x \rvert^2$.
+3. The constraint is therefore $\sum_x \lvert a_x \rvert^2 = 1$: the vector has **length 1**. States live on a sphere, not on a simplex.
 
-Why does the sign matter if it disappears when you square? Because amplitudes **add before they are squared**. If two different computational paths lead to the same outcome, one contributing $+\tfrac{1}{2}$ and the other $-\tfrac{1}{2}$, the total amplitude is $0$ and that outcome *never happens*. Probabilities, being non-negative, can only ever pile up; amplitudes can cancel. That cancellation, **interference**, is the entire resource Grover's algorithm exploits. Its job is to arrange for the wrong answers to cancel and the right answer to reinforce.
+The sign matters even though squaring removes it, because amplitudes **add before they are squared**. If two computational paths reach the same outcome with amplitudes $+\tfrac{1}{2}$ and $-\tfrac{1}{2}$, the total is $0$ and that outcome never occurs. Probabilities can only accumulate; amplitudes can cancel. The cancellation is called **interference**, and it is what Grover's algorithm exploits.
 
-## Step 1: Kets Are Column Vectors With Names
+## Kets
 
-**Why you need this**: Physicists write vectors differently than mathematicians. Since quantum computing grew out of physics, we inherit their notation. It is just a shorthand for things you already know. But it is a *very good* shorthand, and Grover's algorithm is two lines long once you can read it. Do not let the angle brackets intimidate you.
-
-A **ket** $\lvert \psi \rangle$ is simply a column vector of amplitudes:
+The notation is Dirac's, inherited from physics. A **ket** $\lvert \psi \rangle$ is a column vector of amplitudes:
 
 $$\lvert \psi \rangle = \begin{pmatrix} a_0 \\ a_1 \\ \vdots \\ a_{N-1} \end{pmatrix}$$
 
-The notation earns its keep with the **basis kets**. For an integer label $x$, the ket $\lvert x \rangle$ means the standard basis vector with a 1 in slot $x$ and zeros everywhere else: what Calc 3 would call $\mathbf{e}_x$. For $N = 4$:
+For an integer label $x$, the **basis ket** $\lvert x \rangle$ is the standard basis vector $\mathbf{e}_x$, with a 1 in slot $x$ and zeros elsewhere. For $N = 4$:
 
 $$\lvert 0 \rangle = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}, \quad
 \lvert 1 \rangle = \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix}, \quad
 \lvert 2 \rangle = \begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \quad
 \lvert 3 \rangle = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}$$
 
-The label inside the ket is a **name**, not a number you multiply by. $\lvert 3 \rangle$ is not three times $\lvert 1 \rangle$; it is a different direction entirely. And $\lvert 0 \rangle$ is not the zero vector. It is a unit vector, the one named "0." This trips up everyone once.
+The label is a name, not a scalar: $\lvert 3 \rangle$ is not three times $\lvert 1 \rangle$, and $\lvert 0 \rangle$ is not the zero vector but the unit vector named 0.
 
 Any state is a weighted sum of basis kets:
 
 $$\lvert \psi \rangle = \sum_{x=0}^{N-1} a_x \lvert x \rangle, \qquad \text{e.g.} \quad \tfrac{1}{2}\lvert 0 \rangle + \tfrac{1}{2}\lvert 1 \rangle - \tfrac{1}{2}\lvert 2 \rangle + \tfrac{1}{2}\lvert 3 \rangle = \begin{pmatrix} 1/2 \\ 1/2 \\ -1/2 \\ 1/2 \end{pmatrix}$$
 
-So why not just write columns? Because on a real machine $N = 2^{300}$ and nobody writes that column. With kets you write only the few named directions you care about. Our entire analysis of Grover will use two of them.
+The point of the notation is economy. When $N$ is astronomically large nobody writes the column, and kets let you name only the directions you care about. The analysis of Grover's algorithm uses two.
 
-## Step 2: Bras Are Row Vectors, and Bra-Kets Are Dot Products
+## Bras and Inner Products
 
-**Why you need this**: To get numbers out of vectors (probabilities, angles, "how much of this is in that"), you need a dot product.
-
-A **bra** $\langle \psi \rvert$ is the **conjugate transpose** of the ket: lay the column on its side and complex-conjugate every entry.
+A **bra** $\langle \psi \rvert$ is the conjugate transpose of the ket: the column laid on its side, each entry complex-conjugated.
 
 $$\langle \psi \rvert = \begin{pmatrix} \overline{a_0} & \overline{a_1} & \cdots & \overline{a_{N-1}} \end{pmatrix}$$
 
-Put a bra against a ket and you get a row times a column: a single number. This is the **inner product** (the "bra-ket," get it?), the generalized dot product from Calc 3. If $\lvert \phi \rangle$ has amplitudes $b_x$:
+A bra times a ket is a row times a column, which is a single number: the **inner product**, or bra-ket. If $\lvert \phi \rangle$ has amplitudes $b_x$:
 
 $$\langle \phi \mid \psi \rangle = \sum_{x} \overline{b_x} \, a_x$$
 
-A good mental model: **a bra is a machine that eats a ket and returns a number.** Read the expression right to left: "take $\psi$, measure how much of it points along $\phi$."
-
-Why the conjugate? So that a vector dotted with itself is a real, non-negative squared length: $\langle \psi \mid \psi \rangle = \sum_x \overline{a_x} a_x = \sum_x \lvert a_x \rvert^2$. For Grover's algorithm every amplitude stays real, so the conjugate does nothing and you may read every bra-ket as an ordinary Calc 3 dot product.
+Read it right to left: how much of $\psi$ points along $\phi$. The conjugate makes $\langle \psi \mid \psi \rangle = \sum_x \lvert a_x \rvert^2$ a real squared length. In Grover's algorithm every amplitude stays real, so every bra-ket below is an ordinary dot product.
 
 Four facts do all the work:
 
 <div class="gv-def" markdown="1">
 **Orthonormality.** $\langle x \mid y \rangle = 1$ if $x = y$ and $0$ otherwise. Basis kets are perpendicular unit vectors.
 
-**Picking out a component.** $\langle x \mid \psi \rangle = a_x$. The bra $\langle x \rvert$ is the machine that reads slot $x$.
+**Picking out a component.** $\langle x \mid \psi \rangle = a_x$. The bra $\langle x \rvert$ reads slot $x$.
 
 **Normalization.** A valid state has $\langle \psi \mid \psi \rangle = 1$.
 
-**The Born rule.** Measuring $\lvert \psi \rangle$ yields outcome $x$ with probability $\lvert \langle x \mid \psi \rangle \rvert^2$. More generally, the probability that $\lvert \psi \rangle$ "looks like" a unit vector $\lvert \phi \rangle$ is $\lvert \langle \phi \mid \psi \rangle \rvert^2$.
+**The Born rule.** Measuring $\lvert \psi \rangle$ yields outcome $x$ with probability $\lvert \langle x \mid \psi \rangle \rvert^2$. More generally, the probability of finding $\lvert \psi \rangle$ in the state $\lvert \phi \rangle$ is $\lvert \langle \phi \mid \psi \rangle \rvert^2$.
 </div>
 
-And the geometry you already know carries straight over: for real unit vectors, $\langle \phi \mid \psi \rangle = \cos(\text{angle between them})$. When $\langle \phi \mid \psi \rangle = 0$, the states are **orthogonal**: perpendicular, in the language you already speak. Quantum probabilities are squared cosines of angles. Hold on to that sentence; it is the whole algorithm in disguise.
+For real unit vectors, $\langle \phi \mid \psi \rangle$ is the cosine of the angle between them, and $\langle \phi \mid \psi \rangle = 0$ means the states are **orthogonal**. Combined with the Born rule, this makes quantum probabilities squared cosines of angles, which is why the algorithm can be analyzed as geometry.
 
-**Worked example.** Let $\lvert u \rangle = \tfrac{1}{2}(\lvert 0 \rangle + \lvert 1 \rangle + \lvert 2 \rangle + \lvert 3 \rangle)$ be the uniform state and $\lvert \psi \rangle$ the example from Step 1. Then
+**Example.** Let $\lvert u \rangle = \tfrac{1}{2}(\lvert 0 \rangle + \lvert 1 \rangle + \lvert 2 \rangle + \lvert 3 \rangle)$ be the uniform state and $\lvert \psi \rangle$ the example above. Then
 
 $$\langle u \mid \psi \rangle = \tfrac{1}{2}\cdot\tfrac{1}{2} + \tfrac{1}{2}\cdot\tfrac{1}{2} + \tfrac{1}{2}\cdot\left(-\tfrac{1}{2}\right) + \tfrac{1}{2}\cdot\tfrac{1}{2} = \tfrac{1}{2}$$
 
-so the two states are $60^\circ$ apart, and $\langle 2 \mid \psi \rangle = -\tfrac{1}{2}$ says outcome 2 has probability $\tfrac{1}{4}$.
+so the two states are $60^\circ$ apart, and $\langle 2 \mid \psi \rangle = -\tfrac{1}{2}$ gives outcome 2 a probability of $\tfrac{1}{4}$.
 
-## Step 3: Ket-Bras Are Matrices
+## Ket-Bras
 
-**Why you need this**: Grover's two operations are each written as a ket-bra. Once you can read these, the algorithm is transparent.
-
-Flip the order: a column times a row is not a number but a **matrix**. This is the **outer product**:
+In the other order, a column times a row is a **matrix**, the **outer product**:
 
 $$\lvert \psi \rangle \langle \phi \rvert \quad (N \times 1 \text{ times } 1 \times N = N \times N)$$
 
 For example, with $N = 2$, $\lvert 0 \rangle\langle 0 \rvert = \begin{pmatrix} 1 \cr 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \cr 0 & 0 \end{pmatrix}$.
 
-You almost never multiply these out. Instead, use associativity and let the bra-ket collapse to a number first:
+These are rarely multiplied out. Apply one to a ket and let the bra-ket collapse to a number first:
 
 $$\big(\lvert \psi \rangle \langle \phi \rvert\big)\,\lvert \chi \rangle = \lvert \psi \rangle \, \underbrace{\langle \phi \mid \chi \rangle}_{\text{a number}}$$
 
-In words: "measure how much of $\chi$ lies along $\phi$, then output that much $\psi$." That reading rule is the single most useful trick in the notation.
+In words: measure how much of $\chi$ lies along $\phi$, and output that much $\psi$.
 
-Three ket-bras worth knowing by name, for any unit vector $\lvert u \rangle$:
+Three ket-bras matter here, for any unit vector $\lvert u \rangle$:
 
 <div class="gv-def" markdown="1">
 **Projector.** $P_u = \lvert u \rangle\langle u \rvert$ keeps the component along $u$ and discards the rest: $P_u \lvert \chi \rangle = \langle u \mid \chi \rangle\,\lvert u \rangle$. Projecting twice changes nothing: $P_u^2 = \lvert u \rangle \langle u \mid u \rangle \langle u \rvert = P_u$.
 
-**Mirror through the plane perpendicular to $u$.** $I - 2\lvert u \rangle\langle u \rvert$. Write any vector as $c\lvert u \rangle + \lvert r \rangle$ with $\lvert r \rangle \perp \lvert u \rangle$. The operator sends it to $-c\lvert u \rangle + \lvert r \rangle$: it flips the $u$-part and leaves the rest alone.
+**Mirror through the hyperplane perpendicular to $u$.** $I - 2\lvert u \rangle\langle u \rvert$. Write any vector as $c\lvert u \rangle + \lvert r \rangle$ with $\lvert r \rangle \perp \lvert u \rangle$. The operator sends it to $-c\lvert u \rangle + \lvert r \rangle$: it flips the $u$-part and leaves the rest alone.
 
-**Mirror across the line through $u$.** $2\lvert u \rangle\langle u \rvert - I$ does the opposite: it keeps the $u$-part and flips everything perpendicular to it. It is just the negative of the previous one.
+**Mirror across the line through $u$.** $2\lvert u \rangle\langle u \rvert - I$ is the negative of the previous one: it keeps the $u$-part and flips everything perpendicular to it.
 </div>
 
-Also, since the basis kets are orthonormal, adding up the projector onto each one gives back everything: $\sum_x \lvert x \rangle\langle x \rvert = I$. Grover's algorithm is one mirror of each kind, applied alternately.
+Grover's algorithm is one mirror of each kind, applied alternately.
 
-## Step 4: Hilbert Space
+## Hilbert Space
 
-**Why you need this**: We need a name for "the space all the state vectors live in, with lengths and angles." That is what a Hilbert space is, and it is less scary than it sounds.
-
-A **Hilbert space** $\mathcal{H}$ is a vector space over the complex numbers, equipped with an inner product $\langle \cdot \mid \cdot \rangle$, that is **complete**: every Cauchy sequence converges to something inside the space. Completeness is a technicality that matters only in infinite dimensions (think of spaces of functions, where the limit of nice functions can fail to be nice). **Every finite-dimensional inner-product space is automatically complete.** So for everything in this post:
+The space the state vectors live in has a name. A **Hilbert space** $\mathcal{H}$ is a complex vector space with an inner product, plus a completeness condition that matters only in infinite dimensions. In finite dimensions it holds automatically, so here
 
 $$\mathcal{H} = \mathbb{C}^N \text{ with the bra-ket inner product.}$$
 
-Fancy name, same vector space you know and love. What the name buys you is the inner product, and with it **lengths** (normalization) and **angles** (probabilities).
+The inner product is what supplies **lengths** (normalization) and **angles** (probabilities).
 
-Two more facts round out the picture.
+**States are unit vectors, up to a phase.** Multiplying a state by $-1$, or by any $e^{i\gamma}$, changes no measurement probability, so $\lvert \psi \rangle$ and $-\lvert \psi \rangle$ are physically the same state. Only *relative* signs between components are observable. Grover's oracle flips the sign of one component, which is a relative sign.
 
-**States are unit vectors, up to a phase.** Multiplying a state by $-1$, or by any $e^{i\gamma}$, changes no probability $\lvert a_x \rvert^2$, so physically $\lvert \psi \rangle$ and $-\lvert \psi \rangle$ are the same state. Only *relative* signs between components are observable. (Remember this: Grover's oracle flips the sign of *one* component, which is observable, not of the whole vector.)
-
-**Qubits multiply dimensions.** One qubit has two basis states, so its Hilbert space is $\mathbb{C}^2$. Put $n$ qubits side by side and the Hilbert space is the **tensor product** $\mathbb{C}^2 \otimes \cdots \otimes \mathbb{C}^2 = \mathbb{C}^{2^n}$. Concretely, the tensor product of vectors is the Kronecker product, which multiplies every entry of the first by every entry of the second:
+**Qubits multiply dimensions.** One qubit has two basis states, so its Hilbert space is $\mathbb{C}^2$. For $n$ qubits it is the **tensor product** $\mathbb{C}^2 \otimes \cdots \otimes \mathbb{C}^2 = \mathbb{C}^{2^n}$. On vectors, the tensor product is the Kronecker product, which multiplies every entry of the first by every entry of the second:
 
 $$\begin{pmatrix} a \\ b \end{pmatrix} \otimes \begin{pmatrix} c \\ d \end{pmatrix} = \begin{pmatrix} ac \\ ad \\ bc \\ bd \end{pmatrix}$$
 
-and basis kets of $n$ qubits are labeled by bit strings, which we read as binary numbers: $\lvert 1 \rangle \otimes \lvert 0 \rangle \otimes \lvert 1 \rangle = \lvert 101 \rangle = \lvert 5 \rangle$. So $n$ qubits index $N = 2^n$ keys.
+Basis kets of $n$ qubits are labeled by bit strings read as binary numbers, $\lvert 1 \rangle \otimes \lvert 0 \rangle \otimes \lvert 1 \rangle = \lvert 101 \rangle = \lvert 5 \rangle$, so $n$ qubits index $N = 2^n$ keys.
 
-That exponential is the famous part: 300 qubits have $2^{300} \approx 2 \times 10^{90}$ amplitudes, more than there are atoms in the observable universe. Now the catch, which is the famous part's evil twin. **You cannot read the amplitudes.** Measurement hands you *one* label $x$, drawn with probability $\lvert a_x \rvert^2$, and the superposition is gone. A uniform superposition over all keys, measured, is a uniformly random key. That is why "tries every key at once" is the wrong story. The right one: **quantum algorithms are rotations of a unit vector in Hilbert space, engineered so that when you finally measure, the vector points almost entirely at the answer.**
+**Amplitudes cannot be read.** 300 qubits carry $2^{300} \approx 2 \times 10^{90}$ amplitudes, more than there are atoms in the observable universe. But measurement returns *one* label $x$, drawn with probability $\lvert a_x \rvert^2$, and the superposition is gone. A uniform superposition over all keys, measured, is a uniformly random key, which is why "tries every key at once" is the wrong account. The accurate one: **a quantum algorithm rotates a unit vector in Hilbert space so that, when it is finally measured, it points almost entirely at the answer.**
 
-## Step 5: Unitary Matrices Preserve Length
+## Unitary Matrices
 
-**Why you need this**: Quantum operations must keep the state a unit vector (total probability 1). The matrices that preserve vector length are exactly the **unitary** matrices, the complex generalization of the rotation and reflection matrices you know from Calc 3.
-
-Recall that a rotation matrix $R$ in $\mathbb{R}^2$ preserves length: $\lVert Rv \rVert = \lVert v \rVert$. The defining property is $R^T R = I$. Unitary matrices are the same idea, but for complex vectors: transpose becomes conjugate transpose.
-
-A matrix $U$ is **unitary** if:
+Every operation on a quantum state must keep it a unit vector. The matrices that preserve length are the **unitary** ones, the complex analogue of rotations and reflections. $U$ is unitary if
 
 $$U^\dagger U = I$$
 
-where $U^\dagger$ ("U dagger") denotes the conjugate transpose and $I$ is the identity matrix.
+where $U^\dagger$ ("U dagger") is the conjugate transpose. For a real matrix this is the orthogonality condition $R^T R = I$.
 
-Key properties:
 - Unitaries preserve inner products, $\langle U\phi \mid U\psi \rangle = \langle \phi \mid \psi \rangle$, and therefore every length and every angle.
-- The columns of $U$ form an orthonormal basis, and $\lvert \det(U) \rvert = 1$.
-- **Every quantum gate is a unitary matrix.** This guarantees that quantum computation is reversible and probability-preserving.
+- Every quantum gate is a unitary matrix, which makes quantum computation reversible and probability-preserving.
 
-**Bra-ket practice: mirrors are unitary.** Take $M = I - 2\lvert u \rangle\langle u \rvert$ from Step 3. It is its own conjugate transpose, so $M^\dagger M = M^2$, and
+**Mirrors are unitary.** $M = I - 2\lvert u \rangle\langle u \rvert$ is its own conjugate transpose, so $M^\dagger M = M^2$, and
 
 $$M^2 = I - 4\lvert u \rangle\langle u \rvert + 4\lvert u \rangle\underbrace{\langle u \mid u \rangle}_{1}\langle u \rvert = I$$
 
-Reflect twice, and you are back where you started. Both halves of Grover's algorithm are mirrors, so both are legal quantum operations.
+Reflecting twice returns every vector to where it started. Both of Grover's operations are mirrors, so both are legal quantum operations.
 
-## Step 6: The Hadamard Gate Prepares the Starting Line
+## The Hadamard Gate
 
-**Why you need this**: We need a starting state that plays no favorites: equal amplitude on every key. The Hadamard gate builds exactly this: the quantum equivalent of a perfectly fair coin.
-
-The **Hadamard gate** $H$ is the $2 \times 2$ unitary matrix:
+The algorithm starts from a state with equal amplitude on every key. The **Hadamard gate** builds it:
 
 $$H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$$
-
-Its action on the computational basis states:
 
 $$H\lvert 0 \rangle = \frac{\lvert 0 \rangle + \lvert 1 \rangle}{\sqrt{2}}, \qquad H\lvert 1 \rangle = \frac{\lvert 0 \rangle - \lvert 1 \rangle}{\sqrt{2}}$$
 
@@ -221,103 +177,55 @@ Apply one $H$ to each of $n$ qubits, all starting in $\lvert 0 \rangle$, and exp
 
 $$\frac{\lvert 0 \rangle + \lvert 1 \rangle}{\sqrt{2}} \otimes \frac{\lvert 0 \rangle + \lvert 1 \rangle}{\sqrt{2}} = \frac{1}{2}\big(\lvert 00 \rangle + \lvert 01 \rangle + \lvert 10 \rangle + \lvert 11 \rangle\big)$$
 
-In general you get every bit string, each with the same amplitude, a **uniform superposition** over all $N = 2^n$ basis states:
+In general every bit string appears with the same amplitude, a **uniform superposition** over all $N = 2^n$ basis states:
 
 $$\lvert \phi \rangle = H^{\otimes n}\lvert 0 \rangle^{\otimes n} = \frac{1}{\sqrt{N}} \sum_{x=0}^{N-1} \lvert x \rangle$$
 
-Every key now has amplitude $\frac{1}{\sqrt{N}}$ and probability $\frac{1}{N}$. Measure now and you have picked a key at random, no better than guessing. This is the starting line, not the finish. Also note $H$ is its own inverse ($H^2 = I$), a fact we will need once.
+Every key has amplitude $\frac{1}{\sqrt{N}}$ and probability $\frac{1}{N}$, so measuring now picks a key at random. One more fact for later: $H$ is its own inverse, $H^2 = I$.
 
-## Step 7: Pauli, Hermitian and Hamiltonian
-
-Grover's algorithm needs only Steps 0-6. But three more words appear in every quantum text, and they will make the rest of the field readable.
-
-### Pauli Matrices
-
-The three **Pauli matrices** are the fundamental single-qubit operations:
-
-$$\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
-\sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
-\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$
-
-- $\sigma_x$ is the **bit-flip** (NOT gate): $\sigma_x \lvert 0\rangle = \lvert 1\rangle$.
-- $\sigma_z$ is the **phase-flip**: $\sigma_z \lvert 1\rangle = -\lvert 1\rangle$. The outcome probabilities are unchanged, but the sign has changed, and signs are what interfere. Grover's oracle is exactly a phase-flip, aimed at one key out of $N$.
-- $\sigma_y = i\sigma_x\sigma_z$ combines both.
-
-Together with the identity $I$, they form a basis for all $2 \times 2$ Hermitian matrices. Each Pauli matrix is both Hermitian ($\sigma = \sigma^\dagger$) and unitary ($\sigma^\dagger \sigma = I$), so it squares to the identity, like the Hadamard gate and the mirrors of Step 3.
-
-### Hermitian Matrices: The Matrices of Measurement
-
-In quantum mechanics, anything you can physically **measure** (energy, position, momentum) is represented by a Hermitian operator; on a finite set of qubits, that is a Hermitian matrix. Their eigenvalues are always real numbers, which makes sense because measurement results are real. That is not a coincidence; it is the reason physicists use them.
-
-A matrix $A$ is **Hermitian** (also called self-adjoint) if $A = A^\dagger$: it equals its own conjugate transpose. Equivalently, every diagonal entry is real and each entry above the diagonal is the complex conjugate of its mirror image below.
-
-- All eigenvalues are **real**.
-- Eigenvectors for distinct eigenvalues are **orthogonal**.
-- A Hermitian matrix can always be diagonalized by a unitary matrix (the spectral theorem): $A = \sum_j \lambda_j \lvert v_j \rangle\langle v_j \rvert$, a weighted sum of projectors. There is Step 3 again.
-
-**Example**: The matrix $\begin{pmatrix} 2 & 1-i \cr 1+i & 3 \end{pmatrix}$ is Hermitian. Swap rows and columns, conjugate, and you get the same matrix back. Check it yourself. It takes ten seconds.
-
-### The Hamiltonian: The Energy Operator
-
-The Hamiltonian tells a quantum system how to evolve in time. It is the bridge between quantum mechanics and the differential equations you studied in Calculus. If you understood $\frac{dy}{dx} = ky$ and its solution $y = y_0 e^{kx}$, you already have the intuition.
-
-The **Hamiltonian** $\hat{H}$ is a Hermitian matrix representing the total energy of a quantum system. The fundamental equation governing quantum time evolution is the **Schrödinger equation**:
-
-$$i\hbar \frac{d}{dt} \lvert \psi(t) \rangle = \hat{H} \lvert \psi(t) \rangle$$
-
-This is a first-order linear ODE! Its solution, when $\hat{H}$ is time-independent, is:
-
-$$\lvert \psi(t) \rangle = e^{-i\hat{H}t/\hbar} \lvert \psi(0) \rangle$$
-
-The operator $e^{-i\hat{H}t/\hbar}$ is **unitary** (preserves probabilities), and it acts as a **rotation** in Hilbert space. This is the connection: **time evolution in quantum mechanics is rotation**, driven by the Hamiltonian. We will not use the Hamiltonian directly in Grover's algorithm, but the intuition that quantum operations are rotations *is* the Hamiltonian picture at work.
-
-> **Notation warning**: Three concepts, one letter. The Hamiltonian is written $\hat{H}$; the Hadamard gate is $H$ (no hat); and the Hilbert space is $\mathcal{H}$. Physicists are a generous people, but nomenclature is not their gift. Context will always make clear which is meant.
+Three further terms appear in every quantum text but not in this algorithm: Pauli matrices, Hermitian matrices and the Hamiltonian. They are in the [appendix](#appendix-three-more-terms).
 
 ---
 
 # Grover's Search Algorithm
 
-Armed with our vocabulary, we can describe Grover's algorithm precisely. The surprise is that the entire algorithm lives in a simple two-dimensional geometric picture. All the machinery we built is in service of understanding *that*.
+The algorithm alternates two reflections. Both act within a single plane of the $N$-dimensional state space, and in that plane their product is a rotation.
 
 ## The Oracle
 
-The **oracle** $U_f$ is a black-box operation. You give it a basis state, it tells you whether that state is the solution by **flipping its sign**:
+The **oracle** $U_f$ is the quantum version of trying a key. It takes a basis state and flips its sign if that state is the solution:
 
 $$U_f \lvert x \rangle = (-1)^{f(x)} \lvert x \rangle$$
 
-where $f(x) = 1$ if $x$ is the solution, and $f(x) = 0$ otherwise. Applied to a superposition, it flips the sign of exactly one amplitude and leaves the others alone.
+where $f(x) = 1$ if $x$ is the solution and $f(x) = 0$ otherwise. Applied to a superposition, it flips the sign of one amplitude and leaves the others alone.
 
-Think of it as trying a key: you insert it, the lock either clicks or it does not. The oracle does not need to "know" the answer in the sense of a lookup table; it is a circuit that *checks* a candidate, the way a lock checks a key or a program checks a sudoku. But unlike a classical lock, the oracle does not *hand us* the answer. It merely **marks** it with a minus sign: a relative sign, invisible to measurement on its own. We still need a way to turn that mark into probability. That amplification is the genius of the algorithm.
+The oracle need not store the answer. It is a circuit that *checks* a candidate, as a lock checks a key or a program verifies a sudoku solution. Nor does it hand the answer over: it **marks** it with a relative minus sign, which changes no measurement probability. The rest of the algorithm converts that mark into probability.
 
-In bra-ket notation, if the solution is $\lvert s \rangle$:
+If the solution is $\lvert s \rangle$, then
 
 $$U_f = I - 2\lvert s \rangle\langle s \rvert$$
 
-Read it with Step 3: flip the $\lvert s \rangle$ component, keep everything perpendicular to it. The oracle is a **mirror** through the hyperplane orthogonal to $\lvert s \rangle$. File that away: the word "mirror" is about to become very important.
+which is the **mirror** through the hyperplane orthogonal to $\lvert s \rangle$: it flips the $\lvert s \rangle$ component and keeps everything perpendicular to it.
 
-## The Geometry: A 2D Story
+## The Plane
 
-Here is the simplification that makes the whole thing tractable: no matter how many qubits you have, even millions, the action of Grover's algorithm takes place in a **two-dimensional plane**. Everything else is a spectator.
-
-Define two orthogonal unit vectors:
-- $\lvert s \rangle$: the solution state (what we are looking for)
-- $\lvert s^\perp \rangle$: the uniform superposition of everything *except* the solution:
+Only two directions matter: the solution $\lvert s \rangle$ and the starting state $\lvert \phi \rangle$. They are not quite perpendicular, so for a second axis take the uniform superposition of everything *except* the solution:
 
 $$\lvert s^\perp \rangle = \frac{1}{\sqrt{N-1}} \sum_{x \neq s} \lvert x \rangle$$
 
-Our starting state $\lvert \phi \rangle$ lies in the plane they span. Use bras to find its coordinates:
+This is a unit vector orthogonal to $\lvert s \rangle$, and $\lvert \phi \rangle$ lies in the plane the two span, with coordinates
 
 $$\langle s \mid \phi \rangle = \frac{1}{\sqrt{N}}, \qquad \langle s^\perp \mid \phi \rangle = \frac{N-1}{\sqrt{N-1}\,\sqrt{N}} = \sqrt{\frac{N-1}{N}}$$
 
-These two numbers are the sine and cosine of one angle. Call it $\theta$:
+Their squares sum to 1, so they are the sine and cosine of one angle $\theta$:
 
 $$\lvert \phi \rangle = \sin\theta \, \lvert s \rangle + \cos\theta \, \lvert s^\perp \rangle, \qquad \sin\theta = \frac{1}{\sqrt{N}}$$
 
-Draw $\lvert s^\perp \rangle$ horizontal and $\lvert s \rangle$ vertical. For large $N$, $\theta$ is tiny: the starting state is nearly horizontal, nearly perpendicular to the answer, and the probability of the answer is $\sin^2\theta = \frac{1}{N}$, exactly as the Born rule promised. Grover's algorithm will rotate this vector toward vertical.
+Draw $\lvert s^\perp \rangle$ horizontal and $\lvert s \rangle$ vertical. For large $N$, $\theta$ is tiny: the starting state is nearly horizontal, nearly perpendicular to the answer, and the probability of the answer is $\sin^2\theta = \frac{1}{N}$. This is the starting position of the warm-up.
 
-## Composition of Two Reflections
+In this plane the oracle is the reflection across the horizontal axis: it negates the $\lvert s \rangle$ coordinate and keeps the $\lvert s^\perp \rangle$ one. Alone, that only moves the state from $\theta$ above the axis to $\theta$ below it. A second reflection changes the outcome.
 
-The heart of Grover's algorithm rests on a lemma from Euclidean geometry that you can verify with the rotation matrices from Calc 3:
+## Two Reflections Make a Rotation
 
 > **Lemma**: Reflect across a line, then across a second line at angle $\alpha$ to the first. The result is a **rotation by $2\alpha$**.
 
@@ -325,11 +233,11 @@ The heart of Grover's algorithm rests on a lemma from Euclidean geometry that yo
 
 $$\mathrm{Ref}_a = \begin{pmatrix} \cos 2a & \sin 2a \\ \sin 2a & -\cos 2a \end{pmatrix}$$
 
-(check: it fixes $(\cos a, \sin a)$ and negates $(-\sin a, \cos a)$). Multiply two of them and apply the angle-difference identities:
+(it fixes $(\cos a, \sin a)$ and negates $(-\sin a, \cos a)$). Multiply two of them and apply the angle-difference identities:
 
 $$\mathrm{Ref}_b \,\mathrm{Ref}_a = \begin{pmatrix} \cos 2(b-a) & -\sin 2(b-a) \\ \sin 2(b-a) & \cos 2(b-a) \end{pmatrix} = \mathrm{Rot}_{2(b-a)} \qquad \blacksquare$$
 
-The rotation angle depends only on the angle *between* the mirrors, not on where the vector starts. Try it: drag either mirror or the gold vector.
+The rotation angle depends only on the angle *between* the mirrors, not on where the vector starts. Drag either mirror or the gold vector to check.
 
 <div class="gv" id="gv-lemma">
   <div class="gv-title">Two mirrors make a rotation</div>
@@ -398,23 +306,23 @@ The rotation angle depends only on the angle *between* the mirrors, not on where
 
 ## The Diffusion Operator: Inversion About the Mean
 
-The second mirror is the **diffusion operator**, a reflection across the line through our starting state $\lvert \phi \rangle$ (Step 3's second kind of mirror):
+The oracle is one mirror. For the second, Grover's algorithm uses the line through the starting state $\lvert \phi \rangle$, which is at angle $\theta$ to the oracle's mirror line. This is the **diffusion operator**:
 
 $$D = 2\lvert \phi \rangle\langle \phi \rvert - I$$
 
-Watch what it does to an arbitrary state $\lvert \psi \rangle = \sum_x a_x \lvert x \rangle$. First collapse the bra-ket to a number. Since every entry of $\lvert \phi \rangle$ is $\frac{1}{\sqrt{N}}$,
+To see what it does to amplitudes, apply it to $\lvert \psi \rangle = \sum_x a_x \lvert x \rangle$. Every entry of $\lvert \phi \rangle$ is $\frac{1}{\sqrt{N}}$, so
 
-$$\langle \phi \mid \psi \rangle = \frac{1}{\sqrt{N}} \sum_x a_x = \sqrt{N}\,\bar{a}, \qquad \text{where } \bar{a} = \frac{1}{N}\sum_x a_x \text{ is the mean amplitude.}$$
+$$\langle \phi \mid \psi \rangle = \frac{1}{\sqrt{N}} \sum_x a_x = \sqrt{N}\,\bar{a}, \qquad \text{where } \bar{a} = \frac{1}{N}\sum_x a_x \text{ is the mean amplitude,}$$
 
-Then
+and
 
 $$D\lvert \psi \rangle = 2\lvert \phi \rangle \sqrt{N}\,\bar{a} - \lvert \psi \rangle = \sum_x \big(2\bar{a} - a_x\big)\lvert x \rangle$$
 
-Every amplitude $a_x$ is replaced by $2\bar{a} - a_x$: it is **reflected about the mean**. An amplitude a little above average lands a little below it; an amplitude far *below* average (say, one the oracle just made negative) lands far *above* it. That is the amplifier.
+Every amplitude $a_x$ becomes $2\bar{a} - a_x$: it is **reflected about the mean**. An amplitude slightly above the mean lands slightly below it. One far *below* the mean, such as the one the oracle just made negative, lands far *above* it.
 
-(On hardware, $D$ is built as $H^{\otimes n}\,(2\lvert 0 \rangle\langle 0 \rvert - I)\,H^{\otimes n}$, where $\lvert 0 \rangle$ is key 0, the all-zeros string $\lvert 0 \cdots 0 \rangle$. Since $H^{\otimes n}$ maps it to $\lvert \phi \rangle$ and is its own inverse, sandwiching a mirror about $\lvert 0 \cdots 0 \rangle$ between Hadamards gives a mirror about $\lvert \phi \rangle$.)
+On hardware, $D$ is built as $H^{\otimes n}\,(2\lvert 0 \rangle\langle 0 \rvert - I)\,H^{\otimes n}$, where $\lvert 0 \rangle$ is key 0, the all-zeros string $\lvert 0 \cdots 0 \rangle$. $H^{\otimes n}$ maps that state to $\lvert \phi \rangle$ and is its own inverse, so a mirror about $\lvert 0 \cdots 0 \rangle$ sandwiched between Hadamards is a mirror about $\lvert \phi \rangle$.
 
-**The smallest example, by hand.** Take $N = 4$ keys, and suppose the answer is key 2.
+**The smallest case, by hand.** Take $N = 4$ keys with key 2 as the answer.
 
 | Step | Amplitudes $(a_0, a_1, a_2, a_3)$ | Mean $\bar{a}$ | $P(\text{key } 2)$ |
 |---|---|---|---|
@@ -422,9 +330,9 @@ Every amplitude $a_x$ is replaced by $2\bar{a} - a_x$: it is **reflected about t
 | Oracle $U_f$ | $(\tfrac{1}{2}, \tfrac{1}{2}, -\tfrac{1}{2}, \tfrac{1}{2})$ | $\tfrac{1}{4}$ | $\tfrac{1}{4}$ |
 | Diffusion $D$: $2\bar{a} - a_x$ | $(0, 0, 1, 0)$ | | $\mathbf{1}$ |
 
-One query and the answer is *certain*. The best classical strategy with one query (test one key, and if it fails, guess among the other three) succeeds with probability $\tfrac{1}{2}$. Notice what the oracle did on its own: nothing measurable. The probability stayed at $\tfrac{1}{4}$. The minus sign only paid off once the diffusion step made it interfere.
+After one query the answer is certain. The best classical strategy with one query (test one key, and if it fails, guess among the other three) succeeds with probability $\tfrac{1}{2}$. The oracle alone changed nothing measurable: the probability stayed at $\tfrac{1}{4}$ until the diffusion step made the minus sign interfere.
 
-Now try it with more keys. Click any bar to choose which key is the answer.
+The same two steps for larger $N$ are below. Click any bar to choose which key is the answer.
 
 <div class="gv" id="gv-amp">
   <div class="gv-title">Amplitude amplification, one mirror at a time</div>
@@ -518,28 +426,25 @@ Now try it with more keys. Click any bar to choose which key is the answer.
 
 ## The Grover Iteration
 
-Each iteration of Grover's algorithm is one mirror of each kind:
-
-1. **The Oracle** $U_f = I - 2\lvert s \rangle\langle s \rvert$: reflects the state across $\lvert s^\perp \rangle$ (flips the sign of the solution component).
-2. **The Diffusion Operator** $D = 2\lvert \phi \rangle \langle \phi \rvert - I$: reflects the state across $\lvert \phi \rangle$ (inversion about the mean).
-
-The Grover operator is their composition:
+One iteration applies both mirrors, oracle first:
 
 $$G = D \cdot U_f$$
 
-Both mirrors lie in our 2D plane, and the angle between them, from $\lvert s^\perp \rangle$ to $\lvert \phi \rangle$, is $\theta$. By the lemma, $G$ is a rotation by $2\theta$ toward $\lvert s \rangle$. The state starts at angle $\theta$, so after $k$ iterations it sits at angle
+Neither mirror moves the state out of the plane. Written out,
+
+$$U_f\lvert \psi \rangle = \lvert \psi \rangle - 2\langle s \mid \psi \rangle\,\lvert s \rangle, \qquad D\lvert \psi \rangle = 2\langle \phi \mid \psi \rangle\,\lvert \phi \rangle - \lvert \psi \rangle$$
+
+so each output combines $\lvert \psi \rangle$ itself with a multiple of $\lvert s \rangle$ or $\lvert \phi \rangle$, and a state that starts in the plane of $\lvert s \rangle$ and $\lvert \phi \rangle$ stays in it. Within the plane, $U_f$ reflects across the $\lvert s^\perp \rangle$ axis and $D$ reflects across the line through $\lvert \phi \rangle$, and those two lines are $\theta$ apart. By the lemma, $G$ is a rotation by $2\theta$ toward $\lvert s \rangle$. The state starts at angle $\theta$, so after $k$ iterations it sits at angle
 
 $$(2k+1)\,\theta \quad \text{from } \lvert s^\perp \rangle, \qquad P(\text{answer}) = \sin^2\!\big((2k+1)\theta\big).$$
 
-Each application nudges the state vector a little closer to the solution. This is the "small kick" from our calculus bridge.
-
-### The Full Procedure
+This is the kick of the warm-up. The full algorithm:
 
 1. **Initialize**: Prepare $\lvert 0 \rangle^{\otimes n}$ and apply $H^{\otimes n}$ to create $\lvert \phi \rangle$.
-2. **Iterate**: Apply $G = D \cdot U_f$ a total of $k$ times.
-3. **Measure**: Read out the quantum state. With high probability, you get $s$.
+2. **Iterate**: Apply $G$ a total of $k$ times.
+3. **Measure**: The outcome is $s$ with probability $\sin^2\!\big((2k+1)\theta\big)$.
 
-That is the entire algorithm. Three steps. The rest is understanding *why* it works and *when to stop*. Here are the same bars you just played with, seen as a single vector in the plane:
+What remains is the choice of $k$. First, here are the bars from the previous demo drawn as a single vector in the plane:
 
 <div class="gv" id="gv-plane">
   <div class="gv-title">The Grover iteration in the (|s⊥⟩, |s⟩) plane</div>
@@ -630,11 +535,11 @@ That is the entire algorithm. Three steps. The rest is understanding *why* it wo
 })();
 </script>
 
-## Why the 2D Picture Is Not a Cheat
+## The Plane Inside the Full Space
 
-"The algorithm lives in a plane" can sound like a convenient cartoon. It is not. Look again at the bars: the oracle and the diffusion operator treat every wrong key identically, so the wrong keys' amplitudes start equal and **stay equal forever**. The state is therefore always of the form $\alpha\lvert s \rangle + \beta\lvert s^\perp \rangle$, a point in the plane spanned by those two vectors, however many dimensions surround it.
+The bars show the same invariance from another side. The oracle and the diffusion operator treat every wrong key identically, so the wrong keys' amplitudes start equal and **stay equal**. The state is always of the form $\alpha\lvert s \rangle + \beta\lvert s^\perp \rangle$, however many dimensions surround it.
 
-The smallest case where you can *see* the surrounding space is $N = 3$: three keys, a real Hilbert space $\mathbb{R}^3$, states on the unit sphere. Below, key 2 is the answer. Drag to turn the sphere. The state never leaves the aqua great circle, and the two wrong-key amplitudes $a_0$ and $a_1$ never differ.
+The smallest case in which the surrounding space is visible is $N = 3$: three keys, with states on the unit sphere in $\mathbb{R}^3$. Below, key 2 is the answer. The state never leaves the aqua great circle, and the two wrong-key amplitudes $a_0$ and $a_1$ never differ. Drag to turn the sphere.
 
 <div class="gv" id="gv-sphere">
   <div class="gv-title">Three keys: the state is trapped on one great circle</div>
@@ -773,27 +678,21 @@ The smallest case where you can *see* the surrounding space is $N = 3$: three ke
 
 ---
 
-# Why $\sqrt{N}$? The Calculus Payoff
+# Why $\sqrt{N}$
 
-Now we cash in the calculus.
-
-After $k$ applications of the Grover operator, the state sits at angle $(2k+1)\theta$ from the $\lvert s^\perp \rangle$ axis. We want this angle to equal $\frac{\pi}{2}$ (pointing straight at $\lvert s \rangle$):
+The state points straight at $\lvert s \rangle$ when
 
 $$(2k+1)\theta = \frac{\pi}{2}$$
 
-We know $\sin\theta = \frac{1}{\sqrt{N}}$. For large $N$, $\theta$ is small, and we invoke the **Taylor series approximation** from Calc 2:
+For large $N$ the angle is small, and the Taylor series gives
 
-$$\sin\theta = \theta - \frac{\theta^3}{6} + \cdots \approx \theta \quad \text{for small } \theta$$
-
-Therefore:
-
-$$\theta = \arcsin\!\left(\frac{1}{\sqrt{N}}\right) \approx \frac{1}{\sqrt{N}}$$
+$$\sin\theta = \theta - \frac{\theta^3}{6} + \cdots \approx \theta \quad\implies\quad \theta = \arcsin\!\left(\frac{1}{\sqrt{N}}\right) \approx \frac{1}{\sqrt{N}}$$
 
 Substituting:
 
 $$(2k+1) \cdot \frac{1}{\sqrt{N}} \approx \frac{\pi}{2} \quad\implies\quad k \approx \frac{\pi}{4}\sqrt{N} - \frac{1}{2}$$
 
-And there it is: $O(\sqrt{N})$ iterations. Since $k$ must be a whole number, we take $k^{\ast} = \left\lfloor \frac{\pi}{4\theta} \right\rfloor$, which lands within half a step of vertical:
+Since $k$ must be a whole number, take $k^{\ast} = \left\lfloor \frac{\pi}{4\theta} \right\rfloor$, which lands within half a step of vertical:
 
 | Keys $N$ | $\theta$ | $k^{\ast}$ | $P(\text{answer})$ at $k^{\ast}$ | Classical, same number of queries |
 |---|---|---|---|---|
@@ -803,45 +702,35 @@ And there it is: $O(\sqrt{N})$ iterations. Since $k$ must be a whole number, we 
 | $1{,}024$ | $1.8^\circ$ | $25$ | $0.9995$ | $0.025$ |
 | $10^6$ | $0.057^\circ$ | $785$ | $> 0.999999$ | $0.0008$ |
 
-(The classical column is the best you can do with $k$ queries: test $k$ keys, and if none works, guess one of the rest. That succeeds with probability exactly $\frac{k+1}{N}$.)
+The classical column is the best possible with $k$ queries: test $k$ keys, and if none works, guess one of the rest. That succeeds with probability exactly $\frac{k+1}{N}$.
 
-Grover's algorithm solves unsorted search with $O(\sqrt{N})$ oracle queries, a **quadratic speedup** over the classical $O(N)$. And this is optimal: Bennett, Bernstein, Brassard and Vazirani proved that every quantum algorithm for this problem needs $\Omega(\sqrt{N})$ queries (at least a constant times $\sqrt{N}$). The small-angle approximation from your Calc 2 Taylor series is doing real work here.
+Grover's algorithm therefore solves unstructured search with $O(\sqrt{N})$ oracle queries, a **quadratic speedup** over the classical $O(N)$. By the Bennett–Bernstein–Brassard–Vazirani bound, every quantum algorithm for the problem needs $\Omega(\sqrt{N})$ queries (at least a constant times $\sqrt{N}$), so the speedup cannot be improved.
 
 ---
 
 # The Overshoot: Why Grover's Algorithm Must Be Halted
 
-Now we arrive at the strangest part, where the calculus bridge pays off most.
-
-In classical search, more work always helps. If you have tried 500 keys and not found the right one, trying 100 more can only improve your situation. You are monotonically narrowing down the possibilities.
-
-**Grover's algorithm is fundamentally different.** Running it for too long makes things *worse*.
-
-## The Probability Oscillation
-
-After $k$ iterations of Grover's algorithm, the probability of measuring the correct answer is:
+In classical search, more work never hurts: each failed key narrows the possibilities. Grover's algorithm is different. The success probability after $k$ iterations is
 
 $$P(k) = \sin^2\!\big((2k+1)\theta\big)$$
 
-This is a **sinusoidal oscillation**. It peaks at $P \approx 1$ when $(2k+1)\theta = \frac{\pi}{2}$, which gives the optimal $k^{\ast} \approx \frac{\pi}{4}\sqrt{N}$.
+which is periodic in $k$. It peaks near 1 at $k^{\ast} \approx \frac{\pi}{4}\sqrt{N}$ and then comes back down:
 
-But look at what happens if you keep going:
-
-| Iterations $k$ | Total angle $(2k+1)\theta$ | $P(k) = \sin^2$ | What happens |
+| Iterations $k$ | Angle $(2k+1)\theta$ | $P(k)$ | State |
 |---|---|---|---|
-| $0$ | $\theta \approx \frac{1}{\sqrt{N}}$ | $\frac{1}{N}$ | Initial uniform state |
-| $\frac{\pi}{8}\sqrt{N}$ | $\frac{\pi}{4}$ | $0.5$ | Halfway there |
-| $\frac{\pi}{4}\sqrt{N}$ | $\frac{\pi}{2}$ | $\approx 1$ | **Stop here!** |
-| $\frac{3\pi}{8}\sqrt{N}$ | $\frac{3\pi}{4}$ | $0.5$ | Overshooting... |
-| $\frac{\pi}{2}\sqrt{N}$ | $\pi$ | $\approx 0$ | **Back to zero!** |
+| $0$ | $\theta \approx \frac{1}{\sqrt{N}}$ | $\frac{1}{N}$ | Uniform start |
+| $\frac{\pi}{8}\sqrt{N}$ | $\frac{\pi}{4}$ | $0.5$ | Halfway |
+| $\frac{\pi}{4}\sqrt{N}$ | $\frac{\pi}{2}$ | $\approx 1$ | **Measure here** |
+| $\frac{3\pi}{8}\sqrt{N}$ | $\frac{3\pi}{4}$ | $0.5$ | Past the answer |
+| $\frac{\pi}{2}\sqrt{N}$ | $\pi$ | $\approx 0$ | Answer gone |
 
-The vector has rotated **past** the solution and is now pointing away from it. Just like the Euler stepper that takes too many steps, over-iterating Grover's algorithm sends the state vector past the target. And it keeps going: the probability is periodic, oscillating forever. You had the answer and then you lost it by doing more work. No classical search behaves this way.
+At twice the optimal count the state has rotated through $\lvert s \rangle$ and down to the horizontal axis on the far side, where the answer is almost never measured. The extra iterations destroyed a result that was already in hand.
 
-In the bars picture, you can see *why*: once the answer's amplitude is large, the oracle's sign flip drags the mean below zero. Reflecting about a negative mean pulls the answer's bar back *down* and pushes the wrong keys' bars down too, ending below zero, so they gain probability at the answer's expense. The amplifier starts amplifying the wrong thing.
+The bars show the mechanism. Once the answer's amplitude is large, the oracle's sign flip drags the mean below zero. Reflecting about a negative mean pulls the answer's bar back *down* and sends the wrong keys' bars negative, so they gain probability at the answer's expense.
 
-## The Grover Overshoot Explorer
+## The Overshoot Explorer
 
-Use the sliders below to see this for yourself. Adjust $N$ (database size) and $k$ (iteration count) to watch the state vector move on the circle and the probability oscillate, with the best classical strategy for comparison.
+Set $N$ and $k$ with the sliders. The best classical strategy is plotted for comparison.
 
 <div class="gv" id="gv-over">
   <div class="gv-title">Stop at the right moment</div>
@@ -927,36 +816,30 @@ Use the sliders below to see this for yourself. Adjust $N$ (database size) and $
 })();
 </script>
 
-**What to notice** (go on, play with it):
-- Set $N = 64$ and slowly drag $k$ up. The probability rises to nearly 1 at $k = 6$, then **falls back toward 0**. You had the answer and kept going.
-- Set $N = 1024$ and watch the slower, smoother rise peaking at $k = 25$, then the decline. The classical line has barely left the floor.
-- The probability is periodic. It will rise again later, but the first peak at $k^{\ast} \approx \frac{\pi}{4}\sqrt{N}$ is where you should measure.
+Two settings worth trying:
 
-This is the lesson: **quantum algorithms have a rhythm**. Unlike classical search, where more work never hurts, quantum interference creates oscillations. Part of the art of quantum algorithm design is knowing exactly when to stop. One iteration too many and you start losing what you had.
+- $N = 64$: drag $k$ up slowly. The probability rises to nearly 1 at $k = 6$, then falls back toward 0.
+- $N = 1024$: the rise is slower and smoother, peaking at $k = 25$, and the classical line has barely left the floor.
 
-Recall our calculus bridge: each Grover iteration is a small angular kick of $2\theta$. At the optimal number of kicks, the vector aligns with the answer. One kick too many and you start moving away. The vector swings past $\frac{\pi}{2}$ and the $\sin^2$ probability decreases. The algorithm has overshot.
-
-A practical footnote: knowing when to stop requires knowing $N$. If there are $M$ correct answers instead of one, it requires knowing $M$ too, since then $\sin\theta = \sqrt{M/N}$ and $k^{\ast} \approx \frac{\pi}{4}\sqrt{N/M}$. When $M$ is unknown, a variant due to Boyer, Brassard, Høyer and Tapp picks iteration counts from a growing random schedule and still finishes in $O(\sqrt{N/M})$ expected queries.
+Stopping on time requires knowing $N$. With $M$ correct answers instead of one it requires knowing $M$ too, since then $\sin\theta = \sqrt{M/N}$ and $k^{\ast} \approx \frac{\pi}{4}\sqrt{N/M}$. When $M$ is unknown, a variant due to Boyer, Brassard, Høyer and Tapp picks iteration counts from a growing random schedule and still finishes in $O(\sqrt{N/M})$ expected queries.
 
 ---
 
-# Quantum Circuits
+# The Circuit
 
-A full treatment of quantum circuit gates is beyond this post, but here is the circuit for Grover's search, for readers who want to see how the abstract procedure maps to hardware-level operations. Read it left to right: a column of Hadamards prepares $\lvert \phi \rangle$; then each iteration is the oracle $U_f$ followed by the diffusion operator, drawn as $H$, $U_0$, $H$. The gate $U_0 = I - 2\lvert 0 \rangle\langle 0 \rvert$ is our mirror $2\lvert 0 \rangle\langle 0 \rvert - I$ up to an overall sign, which Step 4 showed is unobservable. The bottom wire is a helper qubit in $\lvert - \rangle = \frac{\lvert 0 \rangle - \lvert 1 \rangle}{\sqrt{2}}$: each $\oplus$ flips it when that gate's condition holds ($f(x) = 1$ for $U_f$, $x = 0$ for $U_0$), and flipping $\lvert - \rangle$ multiplies it by $-1$, a standard way to produce the sign flip. Measuring the top $n$ wires after the last iteration (not drawn) gives $s$ with high probability.
+Read the circuit left to right. A column of Hadamards prepares $\lvert \phi \rangle$. Each iteration is then the oracle $U_f$ followed by the diffusion operator, drawn as $H$, $U_0$, $H$. The gate $U_0 = I - 2\lvert 0 \rangle\langle 0 \rvert$ is the mirror $2\lvert 0 \rangle\langle 0 \rvert - I$ up to an overall sign, which is an unobservable global phase. The bottom wire is a helper qubit in $\lvert - \rangle = \frac{\lvert 0 \rangle - \lvert 1 \rangle}{\sqrt{2}}$: each $\oplus$ flips it when that gate's condition holds ($f(x) = 1$ for $U_f$, $x = 0$ for $U_0$), and flipping $\lvert - \rangle$ multiplies it by $-1$, which is the standard way to produce a sign flip. Measuring the top $n$ wires after the last iteration (not drawn) gives $s$ with high probability.
 
 ![Grover's search circuit diagram](/blog/assets/2024/grovers/grove5.png)
 
-To poke at a real circuit yourself, [Quirk](https://algassert.com/quirk) is a free drag-and-drop simulator that shows the amplitudes live. Build a 3-qubit Grover and you will see the bars from this post.
+[Quirk](https://algassert.com/quirk) is a free drag-and-drop circuit simulator that shows amplitudes live. A 3-qubit Grover circuit built there reproduces the bars from this post.
 
 ---
 
 # Conclusion
 
-Grover's algorithm achieves a **quadratic speedup** for unsorted search: $O(\sqrt{N})$ queries instead of $O(N)$. It does so not by trying every key at once, but through a geometric mechanism: two mirrors, applied in turn, that rotate a unit vector in a two-dimensional slice of Hilbert space. You can understand it entirely through things you already possess: dot products, reflections, small-angle approximations, and the idea that iterative procedures can overshoot their targets.
+Grover's algorithm finds one item among $N$ in about $\frac{\pi}{4}\sqrt{N}$ queries by alternating two mirrors. Together they rotate a unit vector by a fixed angle within a two-dimensional slice of Hilbert space. The algorithm stops when that vector points at the answer, and continuing past that point undoes the result.
 
-Most real-world databases are structured, so the unsorted search problem may seem contrived. But Grover's algorithm is far more than a database search trick. Its core technique, **amplitude amplification**, serves as a subroutine in many quantum algorithms, providing quadratic speedups wherever exhaustive search appears as a bottleneck. It is a primitive, not a product.
-
-The bra-ket notation, Hilbert spaces, unitary and Hermitian matrices, and the Hamiltonian introduced here are the language of quantum computing and quantum mechanics more broadly. As you continue studying, these tools will reappear in quantum error correction, quantum simulation, and the design of new quantum algorithms.
+Unstructured search can look contrived, since real databases are indexed. The technique underneath it, **amplitude amplification**, is general: it gives a quadratic speedup wherever exhaustive search is the bottleneck, and it appears as a subroutine in many other quantum algorithms.
 
 For a condensed, hand-written sketch of the derivation based on Nielsen and Chuang, see [this PDF](/blog/assets/2025/grovers/sketch.pdf).
 
@@ -976,3 +859,47 @@ C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani. "Strengths and weaknesses
 M. Boyer, G. Brassard, P. Høyer, A. Tapp. "Tight bounds on quantum searching." *Fortschritte der Physik* 46, 1998. arXiv: quant-ph/9605034.
 
 M. A. Nielsen and I. L. Chuang. *Quantum Computation and Quantum Information*. 10th anniversary ed. Cambridge University Press, 2010. ISBN: 978-1-107-00217-3.
+
+---
+
+# Appendix: Three More Terms
+
+Nothing above uses these, but they appear in every quantum text.
+
+## Pauli Matrices
+
+The three **Pauli matrices** are the basic single-qubit operations:
+
+$$\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+\sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$
+
+- $\sigma_x$ is the **bit flip** (the NOT gate): $\sigma_x \lvert 0\rangle = \lvert 1\rangle$.
+- $\sigma_z$ is the **phase flip**: $\sigma_z \lvert 1\rangle = -\lvert 1\rangle$. Outcome probabilities are unchanged, but the sign can later interfere. Grover's oracle is a phase flip aimed at one key out of $N$.
+- $\sigma_y = i\sigma_x\sigma_z$ combines both.
+
+Each Pauli matrix is both Hermitian ($\sigma = \sigma^\dagger$) and unitary ($\sigma^\dagger \sigma = I$), so it squares to the identity, like the Hadamard gate and the mirrors. Together with $I$, they form a basis for all $2 \times 2$ Hermitian matrices.
+
+## Hermitian Matrices
+
+A matrix $A$ is **Hermitian** (self-adjoint) if $A = A^\dagger$: every diagonal entry is real, and each entry above the diagonal is the complex conjugate of its mirror image below. For example, $\begin{pmatrix} 2 & 1-i \cr 1+i & 3 \end{pmatrix}$.
+
+- All eigenvalues are **real**.
+- Eigenvectors for distinct eigenvalues are **orthogonal**.
+- A Hermitian matrix is diagonalized by a unitary matrix (the spectral theorem): $A = \sum_j \lambda_j \lvert v_j \rangle\langle v_j \rvert$, a weighted sum of projectors.
+
+Anything that can be physically **measured** (energy, position, momentum) is represented by a Hermitian operator, and its eigenvalues are the possible results, which is why they have to be real.
+
+## The Hamiltonian
+
+The **Hamiltonian** $\hat{H}$ is the Hermitian matrix representing the total energy of a quantum system. It governs time evolution through the **Schrödinger equation**:
+
+$$i\hbar \frac{d}{dt} \lvert \psi(t) \rangle = \hat{H} \lvert \psi(t) \rangle$$
+
+This is a first-order linear ODE, the matrix version of $\frac{dy}{dx} = ky$ with solution $y = y_0 e^{kx}$. When $\hat{H}$ is time-independent its solution is
+
+$$\lvert \psi(t) \rangle = e^{-i\hat{H}t/\hbar} \lvert \psi(0) \rangle$$
+
+The operator $e^{-i\hat{H}t/\hbar}$ is unitary, so time evolution in quantum mechanics is a rotation of the state vector in Hilbert space. Grover's iteration is a discrete rotation of the same kind.
+
+> **Notation**: three objects share a letter. The Hamiltonian is $\hat{H}$, the Hadamard gate is $H$, and the Hilbert space is $\mathcal{H}$.
