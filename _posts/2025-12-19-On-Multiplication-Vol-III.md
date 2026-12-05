@@ -246,6 +246,8 @@ Harvey summarizes the reduction himself in [a note](https://web.maths.unsw.edu.a
 
 He then counts the butterflies over $\mathbb{C}$: $\tfrac12 r^d \log_2(r^{d-1})$, one for every two of the $r^d$ complex numbers at each of $\log_2(r^{d-1})$ levels. Each butterfly costs $O(\log n)$ bit operations, the $r^d$ complex numbers of $p$ bits each come to a constant times $n$ bits, and $\log_2(r^{d-1})$ is close to $\log_2 n$. In his words, "one can already see the $O(n \log n)$ shape of the final complexity bound in this butterfly count."
 
+### The six-step skeleton
+
 The full algorithm, stripped to its skeleton:
 
 1. **Split** the $n$-bit inputs into about $n / \log n$ chunks of about $\log n$ bits each.
@@ -259,6 +261,8 @@ The full algorithm, stripped to its skeleton:
 5. **Pointwise multiply** in $R$. Each product is an integer multiplication of about $n^{1/d}$ bits, done by a recursive call.
 
 6. **Invert** the transform and the resampling, round to integers, propagate carries and reassemble the product.
+
+### Solving the recurrence
 
 Everything except step 5 costs $O(n \log n)$. Counted in logic gates, nearly all of that is the butterfly additions and subtractions; on a Turing machine, rearranging the data on tape, such as transposing the array, costs $O(n \log n)$ as well. Step 5 makes about $K n / n'$ recursive calls on inputs of $n' = n^{1/d + o(1)}$ bits, which is the recurrence from the start of this section:
 

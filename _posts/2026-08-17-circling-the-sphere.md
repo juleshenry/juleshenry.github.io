@@ -426,6 +426,8 @@ For $f:\mathbb{R}\to\mathbb{R}$ this is exactly $\varepsilon$--$\delta$: take $V
 
 A continuous bijection whose inverse is also continuous is a **homeomorphism**. Homeomorphic spaces are the same space with the points renamed: open sets on one side match open sets on the other, so no topological question can tell them apart. Stretching $(0,1)$ onto $(0,2)$ is a homeomorphism, and so is $x\mapsto x/(1-\lvert x\rvert)$ from $(-1,1)$ onto all of $\mathbb{R}$, with inverse $y\mapsto y/(1+\lvert y\rvert)$.
 
+## Integers cannot jump
+
 Now the payoff, in three lines.
 
 **Theorem.** The continuous image of a connected space is connected.

@@ -247,6 +247,8 @@ The leftover $\sum(\Delta W)^2=1$ makes up the difference: $3+1=4$.
 
 ![On HHHH, Calc 1 tracks W² with a gap of 1: the quadratic variation](/blog/assets/2024/bsm/ito-square.png)
 
+### Itô's lemma
+
 **Itô's lemma** is Taylor in two variables, with the multiplication table substituted in. Let $X$ satisfy $dX=a\,dt+b\,dW$, and let $f(t,x)$ be $C^{1,2}$. The second-order expansion is
 
 $$
@@ -395,6 +397,8 @@ Subtract: $\Delta=2/3$, then $B=-33.33$. Today the portfolio costs $\tfrac23\cdo
 
 A free lunch if the quote is not $33.33$. The physical probability that the stock doubles never entered. Two linear equations.
 
+### The risk-neutral probability
+
 Now run it backwards. Is there a probability $p^{\ast}$ of the up-move under which the call's price is simply its expected payoff? Only one makes the *stock* a fair game (expected value $100$, no drift): $200p^{\ast}+50(1-p^{\ast})=100$, so $p^{\ast}=1/3$. And $C=p^{\ast}\cdot 100=33.33$ again. With interest, a dollar grows by a factor $R$ over the step. If the stock moves up by a factor $u$ or down by a factor $d$ ($u=2$, $d=\tfrac12$ here), the fair-game condition becomes $\mathbb{E}^{\ast}[S_1]=R\,S_0$, i.e. $p^{\ast}=(R-d)/(u-d)$, and the call is the discounted $\mathbb{E}^{\ast}$ of its payoff. That $p^{\ast}$ is not the real-world chance of the up-move. It is the probability that makes the discounted stock a martingale, in the sense of §1. It is called **risk-neutral** because under it the stock earns only what the bank does.
 
 Notice what changing $p$ to $p^{\ast}$ did *not* touch: the two leaves, $200$ and $50$. The step sizes set the spread; the probabilities set the drift. That is why $\sigma$ will survive the switch and $\mu$ will not.
@@ -484,6 +488,8 @@ d2 = d1 - sig * sqrt(tau)
 C = S * Phi(d1) - K * exp(-r * tau) * Phi(d2)
 print(C)  # 10.450583572185565
 ```
+
+### Volatility and put-call parity
 
 Volatility is the only input you cannot read off a newspaper.
 

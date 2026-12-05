@@ -80,15 +80,19 @@ $$V_{3,2}\simeq SO(3).$$
 
 <div class="ev-def"><strong>Definition (deformation retraction).</strong> A <em>deformation retraction</em> of $X$ onto a subspace $A$ is a homotopy from the identity map of $X$ to a map into $A$, during which the points of $A$ stay put. Then $X$ and $A$ are <em>homotopy equivalent</em>, written $X\simeq A$. Every sphere in $X$, and every homotopy of spheres, can be pushed into $A$ by it, so $\pi&#95;{k}(X)\cong\pi&#95;{k}(A)$ for every $k$. Vol. II's homotopy $(1-s)v+s\,v/\lVert v\rVert$ is a deformation retraction of $\mathbb{R}^2\setminus\lbrace 0\rbrace$ onto $S^1$.</div>
 
+## Quaternions and the double cover
+
 **$SO(3)$ is a sphere with antipodes glued.** Quaternions are expressions $a+bi+cj+dk$ with real coefficients, multiplied like polynomials subject to $i^2=j^2=k^2=ijk=-1$. The length of a quaternion is the length of $(a,b,c,d)$ in $\mathbb{R}^4$, and lengths multiply. A unit quaternion $q=\cos\tfrac\theta2+\sin\tfrac\theta2\,(a\,i+b\,j+c\,k)$ acts on vectors $v\in\mathbb{R}^3$, written as pure quaternions $xi+yj+zk$, by $v\mapsto qvq^{-1}$, where for a unit quaternion $q^{-1}$ is $q$ with the signs of its $i$, $j$, $k$ parts flipped. That map preserves length and fixes the axis $(a,b,c)$, and a direct computation shows it is the rotation by angle $\theta$ about that axis. Unit quaternions form $S^3\subset\mathbb{R}^4$. Every rotation turns space by some angle about some axis (a $3\times 3$ rotation matrix always has eigenvalue $1$), so every rotation arises, from exactly two quaternions, $q$ and $-q$. So the map $S^3\to SO(3)$ is a two-sheeted covering, and
 
 $$SO(3)\cong S^3/\lbrace\pm1\rbrace=\mathbb{RP}^3.$$
 
 Here $S^3/\lbrace\pm1\rbrace$ is the sphere with each point $q$ glued to its antipode $-q$, called real projective space $\mathbb{RP}^3$: a point of it is a pair $\lbrace q,-q\rbrace$, or equivalently a line through the origin of $\mathbb{R}^4$. The map from pairs to rotations is a continuous bijection from a compact space, so its inverse is continuous too, by the fact from [Vol. III](/blog/2026/08/17/circling-the-sphere-Vol-III#immersions-and-the-matrix-that-must-not-drop-rank), and $\cong$ here is a homeomorphism.
 
+## Loops of rotations
+
 The long exact sequence of this covering, with fibre $\lbrace\pm1\rbrace$ and $\pi&#95;{1}(S^3)=0$, gives $\pi&#95;{1}(SO(3))\cong\mathbb{Z}/2$, the group with two elements in which the non-identity element times itself is the identity. Directly: a loop of rotations lifts to a path in $S^3$ that either closes up or ends at $-1$ times its start. Homotopies lift, and the far end moves within the discrete fibre, so it cannot move: which case occurs is an invariant. A loop whose lift closes up is trivial, because the closed lift shrinks in $S^3$ ($\pi&#95;{1}(S^3)=0$) and the shrinking projects down. So there are exactly two classes. Rotating by $2\pi$ about a fixed axis is the nontrivial loop (its lift $\cos\tfrac\theta2+\sin\tfrac\theta2\,k$ runs from $1$ to $-1$ as $\theta$ goes from $0$ to $2\pi$); rotating by $4\pi$ is the trivial one. You can feel this with a belt, or a plate held flat on your palm (Dirac's belt trick, the plate trick):
 
-<div id="ev-belt" class="cs-stage" style="height:470px;">
+<div id="ev-belt" class="cs-stage" style="height:470px;" data-toc="Belt trick for 2π and 4π loops">
   <div class="cs-hud cs-hud-tl" id="ev-belt-hud"></div>
   <div class="cs-hud cs-hud-tr"><span style="color:#6fa8f0;">belt, front</span><br><span style="color:#f08a5d;">belt, back</span></div>
   <div class="cs-ctrl">
@@ -164,6 +168,8 @@ CS.mount({
 });
 </script>
 
+## Spheres in the rotation group
+
 The same sequence one step higher is the one we need. $\pi&#95;{2}$ of the fibre $\lbrace\pm1\rbrace$ is $0$ and $\pi&#95;{1}$ of it is $0$ too (a map from a sphere into a discrete set is constant), so
 
 $$0\to\pi_2(S^3)\xrightarrow{\ \cong\ }\pi_2(SO(3))\to 0.$$
@@ -187,6 +193,8 @@ First the invariant, stated so that it avoids the hairy-ball catch. Take two imm
 $$\Omega(f,g)\in\pi_2(V_{3,2}).$$
 
 <div class="ev-def"><strong>Theorem (Smale, 1959).</strong> $f$ and $g$ are regularly homotopic if and only if $\Omega(f,g)=0$. More generally, for immersions $S^2\to\mathbb{R}^n$ with $n\ge3$, regular homotopy classes correspond bijectively to $\pi&#95;{2}(V&#95;{n,2})$.</div>
+
+## Computing the obstruction group
 
 The computation, written so each symbol is a space you can name:
 
@@ -253,6 +261,8 @@ So $\Omega(f,g)=0$ for every pair. In particular $\iota(p)=p$ and $\alpha(p)=-p$
 })();
 </script>
 
+## Smale's fibration theorem
+
 **What the theorem says, object by object.** The computation is the easy half, and it is proved above. The hard half is Smale's: that $\Omega(f,g)=0$ really does produce a regular homotopy. Its proof is serious analysis and is not reproduced here, but its statement uses only objects we can now name.
 
 - **Immersions of a disk.** $\operatorname{Imm}(D^2,\mathbb{R}^3)$ is the space of immersions of the closed disk $D^2$ (the disk together with its boundary circle), with the $C^1$ distance of [Vol. I](/blog/2026/08/17/circling-the-sphere#topologies). It is homotopy equivalent to $V&#95;{3,2}$: shrinking the disk toward its centre deforms any immersed disk into a smaller and smaller one, which in the limit is nothing but its frame at the centre.
@@ -264,7 +274,11 @@ Put together: two fillings of the same rim are joined by a regular homotopy that
 
 Why the fibration theorem is hard, [Vol. IV](/blog/2026/08/17/circling-the-sphere-Vol-IV#whitney-graustein) already shows. There, once the turning numbers matched, the proof interpolated the derivative data (the angles) and repaired the result into a closed curve by subtracting an average. That repair takes one line, because any loop of nonzero vectors with average zero is the velocity of a closed curve. A field of frames on a disk has no such freedom: a pair $(\mathbf{a},\mathbf{b})$ is $(\mathbf{f}&#95;{u},\mathbf{f}&#95;{v})$ for some $\mathbf{f}$ only if $\partial&#95;{v}\mathbf{a}=\partial&#95;{u}\mathbf{b}$, and a homotopy of frame fields has no reason to respect that. Smale's analysis is the two-dimensional replacement for the one-line repair.
 
+## Hirsch and the h-principle
+
 Hirsch (1959) extended this to arbitrary manifolds. A *formal immersion* $M\to N$ is a candidate derivative: a map $M\to N$ together with, at each point, an injective linear map from the tangent space of $M$ there to the tangent space of $N$ at the image point, varying continuously, with no requirement that it be the derivative of anything. The derivative of an immersion is one; a field of frames that fails $\partial&#95;{v}\mathbf{a}=\partial&#95;{u}\mathbf{b}$ is another. Hirsch's theorem: when $\dim M&lt;\dim N$, the space of immersions $M\to N$ is weakly homotopy equivalent to the space of formal immersions. Every candidate derivative can be deformed into a real one, and up to homotopy nothing is gained or lost. That is an early instance of what Gromov later named the **h-principle**: for many geometric problems, if there is no homotopy-theoretic obstruction, there is a solution. Sphere eversion is its most famous consequence.
+
+## Four dimensions and beyond
 
 **Why $\mathbb{R}^3$ is special.** For $n=4$ the same machine gives $\pi&#95;{2}(V&#95;{4,2})\cong\mathbb{Z}$. (An orthonormal pair $(v&#95;{1},v&#95;{2})$ in $\mathbb{R}^4$ is a point $v&#95;{1}\in S^3$ together with a unit tangent vector $v&#95;{2}$ to $S^3$ there. Unit tangent vectors to $S^3$ form $S^3\times S^2$, because $S^3$, the unit quaternions, has three independent vector fields $qi, qj, qk$ (at each $q$ these three are perpendicular to $q$ and to each other, a basis of the tangent space there); so $V&#95;{4,2}\simeq S^3\times S^2$ and $\pi&#95;{2}=\pi&#95;{2}(S^2)=\mathbb{Z}$.) Immersions $S^2\to\mathbb{R}^4$ therefore have infinitely many regular homotopy classes, detected by the normal Euler number. At each point of a surface in $\mathbb{R}^4$ the *normal plane* is the plane perpendicular to the tangent plane, and the Euler number counts, with signs, the zeros of a generic field of normal vectors. It equals minus twice the number of double points, the points where two sheets cross, counted with sign. For $n\ge5$ the group is $0$ again, because $V&#95;{n,2}$ is $(n-3)$-connected, meaning $\pi&#95;{k}(V&#95;{n,2})=0$ for every $k\le n-3$. In $\mathbb{R}^3$ connectivity does not explain the vanishing: $V&#95;{3,2}\simeq SO(3)$ is not even simply connected, and $\pi&#95;{2}$ vanishes because $SO(3)$ is covered by $S^3$.
 

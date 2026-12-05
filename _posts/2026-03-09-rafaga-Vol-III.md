@@ -145,6 +145,8 @@ Two failure modes show up only when calibration starts throwing wild parameters 
 
 The code is checked by 34 assertions ([tests](https://github.com/juleshenry/rafaga/blob/main/julia_impl/test/runtests.jl)): the Fourier pricer reproduces the MRLR closed form to $10^{-8}$; MRLRJ with $\lambda\to0$ and MRLRSV with $\sigma_v\to0$ reduce to MRLR; $F = \psi(-i)$ matches the closed-form futures; prices fall and are convex in $K$ and respect arbitrage bounds; Euler Monte Carlo with 200,000 paths agrees within four standard errors plus 0.01 for discretization bias; and a ten-times-smaller RK4 step moves no price by more than $10^{-4}$.
 
+## Probabilities above one
+
 Now the myth. A Fourier pricer written in a hurry returns probabilities greater than one, and the tempting diagnosis is floating point.
 
 <div class="cs-q"><strong>The tempting claim:</strong> Far out in the tail, <code>float64</code> maps the integrand to exactly zero (underflow), and the integrand becomes discontinuous. The cure is arbitrary precision: evaluate everything in <code>BigFloat</code>. No underflow, no overflow.</div>

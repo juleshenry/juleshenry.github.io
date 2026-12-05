@@ -208,6 +208,8 @@ Black–Scholes–Merton is a theorem, and a theorem has hypotheses. Here they a
 
 What is *not* on the list is just as important. There is no assumption about the value of $\mu$: the formula will not care whether you think the stock is going up. There is no assumption about anyone's appetite for risk. These two omissions are the surprise of the derivation.
 
+## Where each assumption is used
+
 <table>
   <thead>
     <tr>

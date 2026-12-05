@@ -213,6 +213,8 @@ Watch the knife-edge. Pick a weight and drag the cutoff. The two curves are the 
 })();
 </script>
 
+## The weight as an integral
+
 There is also a calculus identity behind the weight. For any $a \ge 2$,
 
 $$

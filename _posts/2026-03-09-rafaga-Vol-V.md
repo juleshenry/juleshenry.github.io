@@ -69,6 +69,8 @@ Rate 4.46%, contango, and a liquid market: the median bid–ask spread of these 
 
 Yes. The ranking is the thesis' ranking, and the gaps are wider. Log-normal MRLR misses by 28–38% and prices only a fifth of the quotes inside the spread; the 2026 skew is steeper than the 2011 one. MRLRJ and MRLRSV fit better than they did in 2011, put 92–100% of prices inside the spread, and are tied with each other, exactly as the thesis found. "Inside the spread" is the stricter test: a percentage error can hide a systematic miss, but a model price between the bid and the ask is a price nobody in the market would dispute.
 
+## The fitted smiles
+
 <div class="vx-fig"><img src="/blog/assets/2026/rafaga/skew_2026-10-21.png" alt="October 2026 VIX call implied volatility with model fits"></div>
 <div class="vx-fig"><img src="/blog/assets/2026/rafaga/skew_2027-01-20.png" alt="January 2027 VIX call implied volatility with model fits"></div>
 <p class="cs-cap">Implied volatility against the parity future, nearest and farthest maturities. Grey bars: bid–ask. MRLRJ (red) and MRLRSV (dashed blue) sit on top of each other and inside the bars. MRLR (dotted) is flat against its own future, which is 27–30% too low, so against the market's future its curve is misplaced.</p>

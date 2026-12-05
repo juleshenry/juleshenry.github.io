@@ -88,7 +88,7 @@ sending $H$ to its fixed field $E^H$ and sending $K$ to $\mathrm{Gal}(E/K)$. Deg
 This is the dictionary between the group theory of [Vol. III](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-III) and the towers of this volume. For $\mathbb{Q}(\sqrt{2},\sqrt{3})$ it is the picture drawn above: three intermediate fields of degree $2$, three subgroups of order $2$, lattices inverted.
 
 <p style="text-align:center;">
-  <img src="/blog/assets/2026/abel-ruffini/lattice-sqrt23.png" alt="Field lattice of Q(sqrt 2, sqrt 3) opposite the inverted subgroup lattice of C2 x C2" style="max-width:100%;">
+  <img src="/blog/assets/2026/abel-ruffini/lattice-sqrt23.png" alt="Field lattice of Q(sqrt 2, sqrt 3) opposite the inverted subgroup lattice of C2 x C2" style="max-width:100%;" data-toc="Lattices for √2 and √3">
 </p>
 
 A chain of fields $F=F_0\subset F_1\subset\cdots\subset F_k=E$ with each $F_{i+1}/F_i$ Galois cyclic corresponds to a chain of groups $G=\mathrm{Gal}(E/F_0)\trianglerighteq \mathrm{Gal}(E/F_1)\trianglerighteq\cdots\trianglerighteq\lbrace 1\rbrace$ with cyclic quotients. That is a solvable series.

@@ -246,6 +246,8 @@ Volatility is the one input to $(8)$ you cannot read off a screen, so the market
 
 If the model were right, $\sigma_{\mathrm{imp}}$ would be the same for every strike. It is not. Before October 1987, equity implied vols were roughly flat. After the crash, out-of-the-money puts, insurance against another one, traded at prices no single $\sigma$ could fit. Plot $\sigma_{\mathrm{imp}}$ against strike and you get a U in currencies (a **smile**) and a downward slope in equities (a **smirk**: crash insurance is dear). Traders using $(8)$ this way are using it as a language. They do not believe $\ln S_T$ is Gaussian.
 
+### Models that reproduce the smile
+
 The smile is the market telling you which assumption to drop. Each fix corresponds to a line of Vol. II's derivation.
 
 - **Fat tails.** If $\ln S_T$ is Student-$t$ rather than Gaussian, completing the square fails: that move is a property of $\exp(-\tfrac12 z^2)$, not of densities in general. For a Student-$t$ it is worse: its tails are so fat that $\mathbb{E}[S_T]$, and with it the call, is infinite. Fat-tailed laws that keep $\mathbb{E}[S_T]$ finite generally have no closed form; integrate numerically. Fatter tails than the lognormal make far-out-of-the-money options dearer, which is a smile.

@@ -64,7 +64,9 @@ $$
 
 (The closed condition $\lvert z\rvert \ge R$, not just $\lvert z\rvert \gt R$, is the one we want: height already exceeds $\lvert p(0)\rvert$ on and beyond the circle of radius $R$.)
 
-**The compact disk.** Write
+### The compact disk
+
+Write
 
 $$
 \overline{D}_R := \{\, z\in\mathbb{C} : \lvert z\rvert \le R \,\}
@@ -77,8 +79,10 @@ That minimum cannot live on the boundary. The origin $0$ lies in $\overline{D}_R
 The figure shows this height function for $p(z)=z^5-z-1$ (it returns in Vol. VI), with $R=1.6$. (The recipe above needs $R\ge 4$, but $\lvert p(z)\rvert \ge \lvert z\rvert^5-\lvert z\rvert-1 \gt 1=\lvert p(0)\rvert$ already holds for $\lvert z\rvert\ge 1.6$.) Five dark wells sit strictly inside the cyan circle; each well is a root. The real slice on the right is the same height restricted to $\overline{D}_R\cap\mathbb{R}=[-R,R]$.
 
 <p style="text-align:center;">
-  <img src="/blog/assets/2026/abel-ruffini/compact-disk.png" alt="Modulus of z^5-z-1 as a heatmap on the complex plane, with the compact disk of radius R outlined and all five roots interior" style="max-width:100%;">
+  <img src="/blog/assets/2026/abel-ruffini/compact-disk.png" alt="Modulus of z^5-z-1 as a heatmap on the complex plane, with the compact disk of radius R outlined and all five roots interior" style="max-width:100%;" data-toc="Modulus heatmap and the compact disk">
 </p>
+
+### Aiming the first term
 
 Suppose not: $p(z_0)\neq 0$. Shift the putative minimum to the origin and scale it to $1$:
 
@@ -112,7 +116,9 @@ $$
 
 Thus every complex number has a $k$th root. We need only one, but a nonzero $w$ has $k$ of them: replace $\theta$ by $\theta+2\pi j$ for $j=0,\ldots,k-1$ and they sit equally spaced on the circle of radius $r^{1/k}$. This is a statement about *points in the plane*, built from cosine, sine, and a real $k$th root of a length. It is not a radical formula in the coefficients of $p$. We will need that distinction later.
 
-**The walk.** Let $\beta$ be a $k$th root of $-1/b_k$, so $b_k\beta^k=-1$. For $t\in(0,1)$,
+### The walk
+
+Let $\beta$ be a $k$th root of $-1/b_k$, so $b_k\beta^k=-1$. For $t\in(0,1)$,
 
 $$
 q(t\beta) \;=\; 1 + b_k(t\beta)^k + \sum_{j=k+1}^{m} b_j(t\beta)^j \;=\; 1 - t^k + t^{k+1}\,h(t),
@@ -135,7 +141,7 @@ contradicting the assumption that the global minimum of $\lvert q\rvert$ is $1$.
 The geometry: De Moivre aims $b_k(t\beta)^k$ *directly opposite* the constant term $1$, so the two cancel as real numbers $1-t^k$ rather than rotating around the unit circle. The leftover is one degree higher and, at $t=1/(2c)$, too small to push back outside the unit disk. A compressed writeup would hide the tail as $O(t^{k+1})$ and take $t$ small enough; the explicit $t=1/(2c)$ is the same estimate, with the constant named. (This walk is Axler's, from *Linear Algebra Done Right*, 4th ed., §4.12, where the coefficients of $q$ are written $a_k$, as in the figure below. The compactness that produces the minimum is the disk argument above.)
 
 <p style="text-align:center;">
-  <img src="/blog/assets/2026/abel-ruffini/de-moivre-walk.png" alt="Left: De Moivre placing the three cube roots of a complex number w equally spaced on a circle. Right: in the q-plane, the first non-constant term is aimed from 1 toward 0, and the higher-term error disk still lies inside the unit disk." style="max-width:100%;">
+  <img src="/blog/assets/2026/abel-ruffini/de-moivre-walk.png" alt="Left: De Moivre placing the three cube roots of a complex number w equally spaced on a circle. Right: in the q-plane, the first non-constant term is aimed from 1 toward 0, and the higher-term error disk still lies inside the unit disk." style="max-width:100%;" data-toc="De Moivre roots and the aimed walk">
 </p>
 
 (If you prefer Liouville: if $p$ had no root then $1/p$ would be entire and bounded, hence constant, hence $p$ constant.)

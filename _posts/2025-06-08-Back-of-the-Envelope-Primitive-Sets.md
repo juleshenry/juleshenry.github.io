@@ -56,6 +56,8 @@ Divisibility is an *order*, not just a relation. It is reflexive ($a\mid a$), an
 
 The **greatest common divisor** $\gcd(a,b)$ is the largest positive integer that divides both $a$ and $b$. Two integers are **coprime** when $\gcd(a,b)=1$: they share no prime factor. So $\gcd(8,12)=4$ and $\gcd(8,15)=1$.
 
+## Unique factorization
+
 The **fundamental theorem of arithmetic** says that every integer $n > 1$ factors uniquely as a product of primes, up to order:
 
 $$
@@ -77,6 +79,8 @@ Write $bc = ak$. By unique factorization, every prime of $a$ appears in $bc$ wit
 
 </details>
 
+## Prime-factor bookkeeping
+
 Three bookkeeping functions come from the factorization.
 
 - $p(n)$ is the **smallest** prime factor of $n$. So $p(60) = 2$, $p(35) = 5$, and $p(7) = 7$.
@@ -95,6 +99,8 @@ The small letter $p(n)$ and the capital $P(n)$ will both matter. $p(n)$ sorts in
 <div class="pv-def"><strong>Definition.</strong> A set $A$ of integers greater than $1$ is <em>primitive</em> if no element of $A$ divides another element of $A$.</div>
 
 That is the whole definition. Draw the integers with an arrow from $a$ to $b$ whenever $a$ divides $b$ and $a \neq b$. A primitive set is a selection of dots with no arrow between any two of them. (In order-theory language: an *antichain* in the divisibility order.)
+
+## Examples
 
 **The primes** $\lbrace 2, 3, 5, 7, 11, \ldots\rbrace$. The only positive divisors of a prime $p$ are $1$ and $p$, and $1$ is not prime. So no prime divides another prime.
 
@@ -129,8 +135,11 @@ graph BT
     style 10 fill:#a855f7,color:#fff
     style 15 fill:#a855f7,color:#fff
 ```
+{: data-toc="Divisibility graph with two primitive sets"}
 
 Blue nodes $\lbrace 2,3,5,7\rbrace$: one primitive set. Purple nodes $\lbrace 6,10,15\rbrace$: another. You cannot take both $6$ and $12$: there is an arrow between them.
+
+## Testing primitivity
 
 Build your own. Click integers to add or remove them. Any divisibility between two chosen numbers is drawn as an arrow, and the set is primitive exactly when there are none. The readout also shows the score $f(A)$ that [Vol. II](/blog/2025/06/08/Back-of-the-Envelope-Primitive-Sets-Vol-II) is about; for now, just notice how much the small numbers weigh.
 

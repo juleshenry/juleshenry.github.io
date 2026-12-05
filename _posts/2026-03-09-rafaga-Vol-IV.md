@@ -121,6 +121,8 @@ Three parameters, two numbers. For any $\kappa$ you like there is a $\theta$ tha
 
 <div class="ev-def"><strong>Definition (identification).</strong> A parameter is <em>identified</em> by some data if different values of it produce different distributions of that data. If two parameter values fit every possible dataset equally well, no amount of data can tell them apart.</div>
 
+## Fixing the reversion speed
+
 It is not a subtle effect. On the October 2026 expiry of the 29 September chain, fix $\kappa$ and refit $\theta$, $\sigma$:
 
 <table class="cs-err">
@@ -137,6 +139,8 @@ Identical to nine digits, with long-run VIX levels $e^\theta$ ranging from $10^{
 
 <div class="cs-q"><strong>The tempting claim:</strong> The calibrated $\kappa$ and $\theta$ are stable and physically interpretable. A reversion speed between 3 and 8 means a half-life of one to three months. That is a property of the VIX, not a fitted artifact.</div>
 <div class="cs-a"><strong>The data says:</strong> From one expiry, $\kappa$ is exactly a fitted artifact. In the 2026 fits of <a href="/blog/2026/03/09/rafaga-Vol-V">Vol. V</a> it ranges from 0.009 to 88.5 across models and maturities. The 3–8 range is what the <em>time series</em> gives ($\kappa = 5.57$ in <a href="/blog/2026/03/09/rafaga#what-22-years-say">Vol. I</a>), and it is identified there for a reason: 22 years of daily data watch the VIX revert over every horizon at once. One option expiry watches one horizon.</div>
+
+## The jump model's ridge
 
 The jump model is not immune. Its parameters enter through more than two numbers, so the ridge is not exactly flat, but it is close. In 2026 the MRLRJ fits beyond October slide down it to $\kappa\approx0.01$ and $\theta\approx-15$ to $-23$. Along that slide the product $\kappa\theta$ stays near $-0.2$, and the drift $\kappa(\theta - \ln\text{VIX})\approx\kappa\theta$ becomes a constant. That is, the model quietly stops mean-reverting and turns into a Brownian motion with drift plus jumps. The per-maturity fit cannot tell reversion from drift, and it does not need to, because both price one expiry equally well.
 

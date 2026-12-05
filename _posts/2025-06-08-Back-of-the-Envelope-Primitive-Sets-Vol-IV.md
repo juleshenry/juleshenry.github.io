@@ -172,6 +172,8 @@ $$ \sum_{a \in A_n} d(L_a) \;\le\; \sqrt{v}\cdot\bigl(1+o(1)\bigr)\cdot d(L_n). 
 
 Here $o(1)$ is a Mertens error that depends only on $P(n)$ and tends to $0$ as $P(n)\to\infty$. For $v < 1$ this is strictly better than the trivial budget $\sum d(L_a) \le d(L_n)$. At $v = 1/4$ you may spend at most about half the slot; at $v = 1/100$, at most about a tenth. **A primitive set cannot fill a slot with numbers that are all nearly prime.**
 
+## Copies from a prime window
+
 Where does $\sqrt{v}$ come from? For each $a$, let $a^{\ast} = a/P(a)$ (so $a^{\ast}$ is $a$ with its largest prime stripped off), and let $Q = P(a^{\ast})$ be the second-largest prime factor of $a$. The extra multipliers $c$ are the integers, including $c = 1$, whose prime factors all lie in a window
 
 $$
@@ -194,7 +196,9 @@ $$
 \frac{\log\bigl(Q^{1/\sqrt{v}}\bigr)}{\log Q} \;=\; \frac{1}{\sqrt{v}}.
 $$
 
-**A fully numerical window.** Take $a = 11\cdot 14653 = 161183$, a prime $14653 \approx 11^4$ with the small factor $11$ stuck on. Then
+## A fully numerical window
+
+Take $a = 11\cdot 14653 = 161183$, a prime $14653 \approx 11^4$ with the small factor $11$ stuck on. Then
 
 $$
 v(a) \;=\; \frac{\log 11}{\log 14653} \;\approx\; 0.250, \qquad \sqrt v \approx 0.500, \qquad Q = 11, \qquad \bigl[Q, Q^{1/\sqrt v}\bigr) \approx [11,\, 121).
@@ -208,7 +212,7 @@ $$
 
 So each such $L_a$ drags along about twice its own density in copies, and a slot of such numbers can spend at most about half its ambient density. The ratio of logarithms is an asymptotic statement, good when $Q$ is not tiny. At $Q = 2$ (the numbers $2p$) the window $[2, 2^{1/\sqrt v})$ starts at the first prime, where the Mertens estimate is off (for $v = 1/4$ the window holds only $2$ and $3$, and the product is $3$, not $2$), which is one reason the paper treats the smallest primes with explicit numerics. Try it:
 
-<div class="pv" id="pv-win" aria-label="The prime window from Q to Q to the power 1 over root v, and its Euler product">
+<div class="pv" id="pv-win" data-toc="Prime window and its Euler product" aria-label="The prime window from Q to Q to the power 1 over root v, and its Euler product">
   <div class="pv-title" id="pv-win-title"></div>
   <div class="pv-sub" id="pv-win-sub"></div>
   <svg id="pv-win-svg" viewBox="0 0 640 250" role="img" aria-label="Primes in the window on a log axis, and bars comparing the Euler product with 1 over root v"></svg>
@@ -265,6 +269,8 @@ So each such $L_a$ drags along about twice its own density in copies, and a slot
   draw();
 })();
 </script>
+
+## The packing bound
 
 Each original $L_a$ therefore comes with about $1/\sqrt{v}$ times as much copy-density. All of those copies still sit inside $L_n$, so
 

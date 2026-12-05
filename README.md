@@ -96,6 +96,26 @@ Do not add a "Next" link or a volume list at the end of a volume. The post templ
 - Inline math is `$…$` and is read as Markdown before MathJax sees it, so a few sequences need a safe spelling: `\lbrace`/`\rbrace` for set braces, `\lvert`/`\rvert` for bars, `^{\ast}` for a star, `\cr` for a row break. Display math is `$$…$$` with a blank line on each side.
 - Mermaid and Three.js load only on pages that use them (a ```` ```mermaid ```` block, or a figure that references `THREE`).
 
+### Contents panel
+
+The post template lists every `#`, `##` and `###` heading (indented by level) and every diagram, so a reader can jump straight to a figure. Keep sections short enough to find things in: if a stretch between headings runs past about two phone screens, give it a subheading at the next level down.
+
+A diagram is any widget (`.mviz`, `.cs-stage`, `.pv`, `.gv`, `.vx-fig`), Mermaid block, `<figure>`, SVG at the top level of the post, or image on a line of its own. The list names it by, in order: its `data-toc` attribute, `aria-label`, `aria-labelledby` text, image alt text, or widget title. Give it a short `data-toc` when that would be missing or long:
+
+````markdown
+<div class="cs-stage" id="ev-belt" data-toc="The belt trick">…</div>
+
+![A long alt text for screen readers](/blog/assets/fig.png){: data-toc="Short name"}
+
+```mermaid
+graph TD
+  A --> B
+```
+{: data-toc="Pipeline"}
+````
+
+`data-toc=""` keeps a figure out of the list.
+
 ### Derivations
 
 Put a proof or a long calculation in a box that starts closed, so the post reads at the level of its claims and a reader opens only the steps they want. State the result outside the box; put the argument inside:

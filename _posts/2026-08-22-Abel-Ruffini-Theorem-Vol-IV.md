@@ -60,6 +60,8 @@ $$
 
 a single square-root step of degree $1$ or $2$, and both roots $\frac{-b\pm\sqrt{d}}{2a}$ live in the top field. When $d$ is not a square in $F$, the family $\lbrace\sqrt{d},-\sqrt{d}\rbrace$ is swapped by the unique nontrivial automorphism fixing $F$, which is why the two choices of sign in the formula are not a defect: they are the Galois group.
 
+### Radical towers
+
 A **pure radical extension** of $F$ is $F(\sqrt[n]{a})$ for some $a\in F$ and $n\ge 2$: adjoin a root of $x^n-a$. A **radical tower** over $F$ is a finite chain
 
 $$
@@ -77,6 +79,8 @@ Two warnings, both classical.
 First: adjoining *one* $n$th root is not the same as adjoining *all* of them. As with $x^3-2$, the real cube root of $2$ does not split $x^3-2$. A careful theory of radical towers inserts roots of unity when needed so that each step is a splitting field of a polynomial of the form $x^n-a$. We will come back to this in [Vol. V](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-V).
 
 Second: specific polynomials of every degree *are* solvable by radicals. $x^n-1$ is; the cyclotomic fields are radical (after Gauss) over $\mathbb{Q}$. Abel–Ruffini is a statement about the *general* polynomial, and, in the sharpened form, about those particular polynomials whose root-family is too symmetric.
+
+### Cardano and Ferrari as towers
 
 Cardano’s formula, stripped of coefficients, has the shape
 
@@ -158,6 +162,8 @@ If an irreducible $p\in F[x]$ has one root $\alpha\in E$, then any other root $\
 
 Label the family $r_0=\alpha$, $r_1=\alpha\zeta_3$, $r_2=\alpha\zeta_3^2$. The automorphism $\sigma$ with $\sigma(\alpha)=\alpha\zeta_3$ and $\sigma(\zeta_3)=\zeta_3$ cycles the roots: $r_0\mapsto r_1\mapsto r_2\mapsto r_0$, a $3$-cycle. The automorphism $\tau$ with $\tau(\alpha)=\alpha$ and $\tau(\zeta_3)=\zeta_3^{-1}=\zeta_3^2$ swaps $r_1$ and $r_2$ and fixes $r_0$, a transposition. These generate $S_3$, and $\tau\sigma\tau^{-1}=\sigma^{-1}$, the usual presentation. Complex conjugation, on this labeling, *is* $\tau$: it fixes the real root and swaps the two non-real ones. Degree three, two non-real roots: already the $p-2$ pattern of [Vol. VI](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-VI) (prime degree $p$, exactly $p-2$ real roots), except $S_3$ is solvable, so Cardano still works. The same pattern at $p=5$ will not.
 
+### A quartic with a smaller group
+
 **$x^4-2x^2+9$ over $\mathbb{Q}$: the relations decide the group.** Here the group is visibly smaller than $S_4$, and one can see *why* before computing a single field degree. Solving $x^2=1\pm 2\sqrt{2}\,i$ gives the four roots
 
 $$
@@ -172,8 +178,10 @@ $$
 
 The splitting field is $\mathbb{Q}(\sqrt{2},i)$, of degree $4$, so all four exist. The group is the Klein four-group $V_4$, not $S_4$. Each order-$2$ subgroup fixes a quadratic field, and a symmetric expression in the swapped pair finds it: $(r_1+r_3)^2=8$ gives $\mathbb{Q}(\sqrt{2})$ for $\langle(1\,3)(2\,4)\rangle$; $(r_1+r_4)^2=-4$ gives $\mathbb{Q}(i)$ for $\langle(1\,4)(2\,3)\rangle$; $(r_1r_2+1)^2=-8$ gives $\mathbb{Q}(\sqrt{-2})$ for $\langle(1\,2)(3\,4)\rangle$. Every relation among the roots cuts the group down. A *general* polynomial has no relations beyond the ones Vieta forces, and that is why its group is all of $S_n$ ([Vol. VI](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-VI)).
 
+### Field and subgroup lattices
+
 The dictionary is now in place. [Vol. III](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-III) gave us groups of rearrangements. This volume realized some of those rearrangements as automorphisms of the splitting field. The Galois group is the symmetry the coefficients can actually see. The lattice below is the same story for $x^3-2$: $\mathbb{Q}(\zeta_3)$ corresponds to a *normal* subgroup and is Galois over $\mathbb{Q}$; $\mathbb{Q}(\alpha)$ corresponds to a non-normal subgroup and is not.
 
 <p style="text-align:center;">
-  <img src="/blog/assets/2026/abel-ruffini/lattice-cube2.png" alt="Field lattice for Q(2^{1/3}, zeta_3) opposite the inverted subgroup lattice of S3" style="max-width:100%;">
+  <img src="/blog/assets/2026/abel-ruffini/lattice-cube2.png" alt="Field lattice for Q(2^{1/3}, zeta_3) opposite the inverted subgroup lattice of S3" style="max-width:100%;" data-toc="Lattices for the cube root of 2">
 </p>

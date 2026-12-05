@@ -1497,9 +1497,48 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
   font-weight: 600;
 }
 
-.post-toc .toc-sub a {
-  padding-left: 1.4rem;
+.post-toc [data-depth="1"] a {
+  padding-left: 1.35rem;
   font-size: 0.95em;
+}
+
+.post-toc [data-depth="2"] a {
+  padding-left: 2.1rem;
+  font-size: 0.92em;
+}
+
+.post-toc [data-depth="0"]:not(:first-child) {
+  margin-top: 0.2rem;
+}
+
+/* A diagram: marked with a small picture so figures stand out in the list */
+.post-toc .toc-fig a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.post-toc .toc-fig span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.post-toc .toc-fig a::before {
+  content: "";
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  transform: translateY(0.12em);
+  background: var(--blue);
+  opacity: 0.75;
+  -webkit-mask: var(--fig-icon) center / contain no-repeat;
+  mask: var(--fig-icon) center / contain no-repeat;
+}
+
+.post-toc {
+  --fig-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='1.5' y='2.5' width='13' height='11' rx='2'/%3E%3Cpath d='M4 10.5l2.6-3 2.2 2.2 1.8-1.7 1.9 2.2'/%3E%3C/svg%3E");
 }
 
 .post-toc-foot {
@@ -1675,8 +1714,12 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
     border-radius: 0 6px 6px 0;
   }
 
-  .has-toc .post-toc .toc-sub a {
+  .has-toc .post-toc [data-depth="1"] a {
     padding-left: 1.6rem;
+  }
+
+  .has-toc .post-toc [data-depth="2"] a {
+    padding-left: 2.5rem;
   }
 
   .has-toc .post-toc a.is-current {

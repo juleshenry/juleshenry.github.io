@@ -40,6 +40,8 @@ $$ L_a \;=\; \bigl\{ a\cdot b \,:\, b \ge 1,\; \text{every prime factor of } b \
 
 In words: start with $a$, and multiply by integers built only from primes $\ge$ the largest prime factor of $a$. The letter L alludes to *lexicographic*. Write the prime factorization of $n$ in nondecreasing order. Then $n$ is an L-multiple of $a$ when that factorization *starts with* the factorization of $a$, and continues with primes $\ge P(a)$. Think of $a$ as a *prefix*, and $L_a$ as every word that begins with it.
 
+## Examples: 6 and the primes
+
 **Example: $a = 6$.** Here $6 = 2\cdot 3$, so $P(6) = 3$. Then $L_6$ is $6$ times any integer built from primes $\ge 3$:
 
 $$
@@ -73,6 +75,8 @@ The same pattern continues for any finite list (Legendre's inclusion–exclusion
 $$
 d(L_a) \;=\; \frac{1}{a} \prod_{q < P(a)}\Bigl(1 - \frac{1}{q}\Bigr).
 $$
+
+### Checking the density formula
 
 **Check: $a = 6$, by hand.** The only prime $< P(6) = 3$ is $2$, so $d(L_6) = \frac16 \cdot \bigl(1-\frac12\bigr) = \frac1{12}$. Among $1, \ldots, 60$, first take the multiples of $6$:
 
@@ -258,6 +262,8 @@ The harmonic sum and $\log N$ differ by $\gamma$ in the limit; Mertens is the pr
 
 ![Mertens' product versus $e^{-\gamma}/\log x$](/blog/assets/2025/primitivos/mertens.png)
 
+## The exchange rate
+
 Apply this with $x = P(a)$. The off-by-one between "primes $< P(a)$" and "primes $\le P(a)$" is a factor $1 - 1/P(a)$, which tends to $1$ and so disappears into the $\sim$. We get
 
 $$
@@ -283,6 +289,8 @@ f(A) \;\lesssim\; e^{\gamma} \sum_{a \in A} d(L_a) \;\le\; e^{\gamma} \cdot 1 \;
 $$
 
 Even with the $\approx$, this proves Erdős's theorem, because the constant hidden in it does not depend on $A$. The ratio $a\log P(a)\, d(L_a) = \log p \prod_{q<p}(1-1/q)$ depends only on $p = P(a)$, is positive, and tends to $e^{-\gamma}$, so it is at least some fixed $c > 0$ (the smallest value is about $0.519$, at $p = 7$). Then $1/(a\log a) \le d(L_a)/c$ for every $a$, and $f(A) \le 1/c \approx 1.93$ for every primitive $A$.
+
+## The Lichtman–Pomerance bound
 
 Lichtman and Pomerance (2019) turn the $\approx$ into a strict inequality $f(A) < e^{\gamma}$. For composites, two ingredients suffice: an explicit form of Mertens in place of the $\sim$, namely $\prod_{p\le x}(1-1/p) > e^{-\gamma}/\log(2x)$ for all $x \ge 1$, and the fact that a composite $a$ satisfies $a \ge 2P(a)$. Taking $x = P(a)$, the two together give $1/(a\log a) < e^{\gamma}\, d(L_a)$ for every composite $a$. Primes need more care: for every odd prime up to $2\times 10^9$ the exchange rate is slightly *above* $e^{\gamma}$ (by at most about $8\%$, at $p = 7$; see the box below), and the paper absorbs that excess by treating the even elements of $A$ separately.
 

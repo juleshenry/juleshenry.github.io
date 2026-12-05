@@ -32,6 +32,8 @@ $$
 
 with Vieta $s_1=t_1+t_2+t_3$, $s_2=t_1 t_2+t_1 t_3+t_2 t_3$, $s_3=t_1 t_2 t_3$. Any permutation of the $t_i$ leaves the $s_j$ unchanged. The map sending $t_i\mapsto t_{\sigma(i)}$ is therefore a field automorphism of $H=\mathbb{Q}(t_1,t_2,t_3)$ fixing $K=\mathbb{Q}(s_1,s_2,s_3)$. Distinct $\sigma$ move the $t_i$ differently, so give distinct automorphisms. Thus $\mathrm{Gal}(H/K)$ contains a copy of $S_3$, and since it embeds in $S_3$ it *is* $S_3$.
 
+### The construction in every degree
+
 The same construction works in every degree. Let $x_1,\ldots,x_n$ be indeterminates and
 
 $$
@@ -45,6 +47,8 @@ $$
 $$
 
 ($H$ is the splitting field of the separable polynomial $P$ over $K$, so the extension is Galois.) The $b_i$ are algebraically independent. That is the fundamental theorem of symmetric polynomials, which we use as a named fact: every symmetric polynomial in the $x_j$ is a polynomial in the $b_i$ in exactly one way. The map sending each indeterminate coefficient $a_i$ of the *general* polynomial $x^n+a_1 x^{n-1}+\cdots+a_n$ to the corresponding $b_i$ is therefore a field isomorphism $\mathbb{Q}(a_1,\ldots,a_n)\xrightarrow{\sim} K$. Carrying the Galois group along this isomorphism, the general polynomial of degree $n$ over $\mathbb{Q}(a_1,\ldots,a_n)$ has Galois group $S_n$.
+
+### The Abel–Ruffini theorem
 
 If a universal radical formula existed, it would solve the polynomial with symbolic coefficients. But that symbolic (or general) quintic has Galois group $S_5$, and $S_5$ is not solvable. Therefore such a formula cannot exist.
 
@@ -150,11 +154,13 @@ Paolo Ruffini nearly proved the general-coefficient case in 1799, in *Teoria gen
 
 What this series does not claim: that roots cannot be approximated (they can, to any precision); that no closed form of any kind exists (Bring’s radical and elliptic modular functions give expressions outside the radical language); that every quintic is unsolvable (only those whose Galois group is not a solvable group).
 
+## Sources
+
 The sources woven here are the [fundamental theorem of algebra](https://en.wikipedia.org/wiki/Fundamental_theorem_of_algebra); Sheldon Axler, [*Linear Algebra Done Right*](https://linear.axler.net), 4th ed., §4.12, for the $k$th-root walk; [parity of a permutation](https://en.wikipedia.org/wiki/Parity_of_a_permutation); the [degree of a field extension](https://en.wikipedia.org/wiki/Degree_of_a_field_extension#The_multiplicativity_formula_for_degrees) and the [tower law](https://artofproblemsolving.com/wiki/index.php/Tower_law); [the splitting field of a separable polynomial is Galois](https://math.stackexchange.com/questions/962898/on-a-proof-that-the-splitting-field-of-a-separable-polynomial-is-galois); [irreducible of prime degree with $p-2$ real roots has Galois group $S_p$](https://math.stackexchange.com/questions/3075225/f-irreducible-polynomial-with-p-2-real-roots-rightarrow-gal-mathbbq-f); and the [Abel–Ruffini theorem](https://en.wikipedia.org/wiki/Abel%E2%80%93Ruffini_theorem). For the $S_p$ lemma in cleaner notes, Keith Conrad’s *Galois groups as permutation groups* is the standard blurb. Dummit and Foote, Chapter 14, is the textbook companion if you want every lemma with a number.
 
 For the topological proof of [Vol. I](/blog/2026/08/22/Abel-Ruffini-Theorem) the original is V. I. Arnold's 1963–64 lectures to Moscow high-school students, written up by V. B. Alekseev as [*Abel's Theorem in Problems and Solutions*](https://link.springer.com/book/10.1007/1-4020-2187-9) (Kluwer, 2004); see also Leo Goldmakher's [*Arnold's elementary proof of the insolvability of the quintic*](https://web.williams.edu/Mathematics/lg5/394/ArnoldQuintic.pdf).
 
-**Videos.**
+## Videos
 
 - [*Short proof that 5th degree polynomial equations cannot be solved*](https://www.youtube.com/watch?v=zeRXVL6qPk4): Arnold's proof, animated on concrete numerical quintics, with a brute-force commutator count ($120\to 60\to 60$). Vol. I follows it.
 - [*Why you can't solve quintic equations (Galois theory approach)* #SoME2](https://www.youtube.com/watch?v=zCU9tZ2VkWc): the radical-tower-to-solvable-group direction, with the cyclotomic and Kummer groups computed explicitly. It stops at "$S_5$ is too constrained"; Vols. III and VI supply the proofs.

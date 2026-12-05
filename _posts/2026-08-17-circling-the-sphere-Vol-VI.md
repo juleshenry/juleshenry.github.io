@@ -69,9 +69,11 @@ Parameters: $n=2$ (the Morin band; $n=3$ gives a band through a Boy surface), $q
 
 $$(n-1)p\bigl(1-q\lvert t\rvert\bigr)+qt^2>0.$$
 
+## Swapping the two rims
+
 The coordinates are $(\varphi,h)\in S^1\times\mathbb{R}$. At $t=0$, $n=2$ this is the ruled halfway model: four sheets through the origin (the quadruple point $Q$), and no preferred side. Sliding $t$ from $-3/2$ to $3/2$ swaps the two rims of the cylinder. That swap, once the poles are sewn back on, is the central step of the sphere eversion.
 
-<div id="cs-bednorz" class="cs-stage" style="height:500px;">
+<div id="cs-bednorz" class="cs-stage" style="height:500px;" data-toc="Bednorz ruled band eversion">
   <div class="cs-hud cs-hud-tl" id="cs-bed-hud">Bednorz ruled band</div>
   <div class="cs-hud cs-hud-tr"><span style="color:#ffd166;">rim A</span> <span style="color:#7ee0b5;">rim B</span></div>
   <div class="cs-ctrl">
@@ -191,7 +193,9 @@ $$V(F_s)=(1-2s)\,\frac{4\pi}{3}.$$
 
 It crosses zero at $s=\tfrac12$, which is exactly where $F&#95;{s}$ creases: the cheap way to reach zero volume is to flatten. A genuine eversion must also pass through $V=0$, but with a surface that is still immersed, its self-intersections arranged so that positive and negative volume cancel.
 
-**Normals cannot measure it.** Consider the alignment of normals, $S(s)=\int&#95;{S^2}\mathbf{n}&#95;{0}\cdot\mathbf{n}&#95;{s}\,dA$. Along an eversion it does not run from $4\pi$ to $-4\pi$. The normal is computed from the pushed frame, and $d\alpha=-I$ flips both frame vectors, so $\mathbf{n}&#95;{\alpha}(p)=\mathbf{n}&#95;{\iota}(p)=p$ and $S=+4\pi$ at the end. What changes under eversion is not the normal but its relation to the position: at $\alpha(p)=-p$ the normal $p$ points *inward*. Signed volume sees that; normal alignment does not. Both are plotted below for $F&#95;{s}$, with $\alpha$'s values marked.
+## Normals cannot measure it
+
+Consider the alignment of normals, $S(s)=\int&#95;{S^2}\mathbf{n}&#95;{0}\cdot\mathbf{n}&#95;{s}\,dA$. Along an eversion it does not run from $4\pi$ to $-4\pi$. The normal is computed from the pushed frame, and $d\alpha=-I$ flips both frame vectors, so $\mathbf{n}&#95;{\alpha}(p)=\mathbf{n}&#95;{\iota}(p)=p$ and $S=+4\pi$ at the end. What changes under eversion is not the normal but its relation to the position: at $\alpha(p)=-p$ the normal $p$ points *inward*. Signed volume sees that; normal alignment does not. Both are plotted below for $F&#95;{s}$, with $\alpha$'s values marked.
 
 <div class="mviz" id="ev-sync" tabindex="0" aria-label="Signed volume and normal alignment along the crease homotopy">
   <div class="mv-title" id="ev-sync-title"></div>

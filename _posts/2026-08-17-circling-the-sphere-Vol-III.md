@@ -57,9 +57,11 @@ At $(1,0,0)$ one has $(\theta,\varphi)=(\pi/2,\,0)$, so
 
 $$\mathbf{r}_\theta=(0,0,-1),\qquad \mathbf{r}_\varphi=(0,1,0),\qquad \mathbf{r}_\theta\times\mathbf{r}_\varphi=(1,0,0)=\mathbf{r}.$$
 
+## The tangent plane
+
 The **tangent plane** $T&#95;{p}S^2$ is the set of velocities of curves on the sphere passing through $p$; it is the plane through the origin perpendicular to $p$. The two vectors above are a basis of $T&#95;{(1,0,0)}S^2$, the $yz$-plane. Drag the sliders; the blue and orange arrows point along $\mathbf{r}&#95;{\theta}$ and $\mathbf{r}&#95;{\varphi}$.
 
-<div id="cs-charts" class="cs-stage" style="height:440px;">
+<div id="cs-charts" class="cs-stage" style="height:440px;" data-toc="Tangent vectors of spherical coordinates">
   <div class="cs-hud cs-hud-tl" id="cs-charts-eq">r, r<sub>θ</sub>, r<sub>φ</sub></div>
   <div class="cs-ctrl">
     <label>θ <input type="range" id="cs-th" min="8" max="172" value="90"> <span id="cs-th-v">1.57</span></label>
@@ -154,6 +156,8 @@ has rank $2$ everywhere, equivalently $\mathbf{f}&#95;{u}\times\mathbf{f}&#95;{v
 </div>
 
 For a map $\mathbb{R}^n\to\mathbb{R}^n$, $\det J<0$ means the map reverses orientation (it turns a right-handed frame into a left-handed one, as a mirror does), and a continuous $\det J$ can change sign only by passing through $0$. The complex exponential $f(x,y)=(e^x\cos y,\,e^x\sin y)$ has $\det J=e^{2x}>0$ everywhere, so it is a local diffeomorphism with no critical point at all. That step is the **inverse function theorem**: a smooth map with $\det J\neq0$ at a point has a smooth inverse near that point, which is what *local diffeomorphism* means (a *diffeomorphism* is a smooth bijection with a smooth inverse). Where $\det J$ vanishes, the map is not a local diffeomorphism there.
+
+## Self-crossings and embeddings
 
 Self-intersection is allowed. A figure-eight $\gamma(t)=(\sin 2t,\,\sin t)$ is an immersion ($\gamma'$ never vanishes), and it crosses itself. An **embedding** is an immersion that is a homeomorphism onto its image; when the domain is compact, as $S^2$ is, any injective immersion is one, because a continuous bijection from a compact space onto a Hausdorff space always has a continuous inverse. The standard sphere $\iota(p)=p$ is an embedding. Mid-eversion surfaces are immersions and not embeddings.
 
@@ -260,6 +264,8 @@ It is a <strong>regular homotopy</strong> when each slice $F(\,\cdot\,,s)$ is an
 
 <div class="ev-def"><strong>Definition (regular homotopy).</strong> A homotopy $F:S^2\times[0,1]\to\mathbb{R}^3$ such that every slice $f&#95;{s}=F(\cdot,s)$ is an immersion and the derivative $df&#95;{s}$ varies continuously with $s$. Equivalently: a path in the space $\operatorname{Imm}(S^2,\mathbb{R}^3)$ with the $C^1$ topology. That is <a href="/blog/2026/08/17/circling-the-sphere-Vol-II">Vol. II</a>'s homotopy, with one extra rule: no slice may crease.</div>
 
+## The sock-push
+
 The sock-push, shoving the north pole straight down through the south pole, is the interpolation from $\iota$ to the reflection in the equatorial plane,
 
 $$F_s(\theta,\varphi)=\bigl(\sin\theta\cos\varphi,\;\sin\theta\sin\varphi,\;(1-2s)\cos\theta\bigr).$$
@@ -276,7 +282,7 @@ $$
 
 At $s=\tfrac12$ this is $\lvert\sin\theta\cos\theta\rvert$, which is zero all along the equator. The image is a disk covered twice, with a fold on the boundary. That is a crease. Colour in the canvas is $\lVert\mathbf{F}&#95;{\theta}\times\mathbf{F}&#95;{\varphi}\rVert$: blue is a healthy tangent plane, orange is rank drop. (The poles are orange at every $s$ for the boring reason that the <em>chart</em> is singular there; watch the equator.)
 
-<div id="cs-crease" class="cs-stage" style="height:460px;">
+<div id="cs-crease" class="cs-stage" style="height:460px;" data-toc="Sock-push crease along the equator">
   <div class="cs-hud cs-hud-tl" id="cs-crease-hud">min ‖F<sub>θ</sub> × F<sub>φ</sub>‖</div>
   <div class="cs-hud cs-hud-tr"><span style="color:#6fa8f0;">rank 2</span><br><span style="color:#f08a5d;">rank drop</span></div>
   <div class="cs-ctrl">
@@ -347,6 +353,8 @@ CS.mount({
   }
 });
 </script>
+
+## Definition of an eversion
 
 An **eversion** is a regular homotopy from the inclusion $\iota(p)=p$ to the antipodal embedding $\alpha(p)=-p$. The antipodal map $x\mapsto -x$ reverses the orientation of $\mathbb{R}^3$ ($\det(-I)=(-1)^3=-1$), and the outward normal of the image sphere at $-p$ is $-p$, while the pushed tangent frame produces the opposite normal. Inside has become outside. $F&#95;{s}$ ends at the reflection $\rho(x,y,z)=(x,y,-z)$, which is $\alpha$ followed by a half-turn about the $z$-axis. Rotating an immersion keeps it an immersion, so undoing that half-turn gradually is a regular homotopy from $\rho$ to $\alpha$, and reaching $\rho$ regularly would be as good as reaching $\alpha$. $F&#95;{s}$ gets there, but it cheats: at $s=\tfrac12$ it leaves $\operatorname{Imm}(S^2,\mathbb{R}^3)$.
 

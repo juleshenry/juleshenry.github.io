@@ -159,53 +159,113 @@ layout: default
     });
   })();
 
-  /* Contents: the post's section headings, with the section being read
-     highlighted. Normally the h2s; a post with fewer than three of them (it
-     starts its sections at '##', or opens with a single '#') lists h2 and h3
-     together, the h3s indented under their h2. A sidebar on wide screens;
-     below that, a drawer behind the [>] button. */
+  /* Contents: every heading from h2 to h4, indented by level, and every
+     diagram, listed under the heading it sits in so a figure is one tap away.
+     A diagram is named by its data-toc attribute, else its aria-label, image
+     alt text or title; an empty data-toc keeps it out. The heading being read
+     is highlighted, or the diagram, while one is under the reading line.
+     A sidebar on wide screens; below that, a drawer behind the [>] button. */
   (function () {
     var body = document.querySelector('.post');
     var nav = document.querySelector('.post-toc');
     var fab = document.querySelector('.toc-fab');
     var backdrop = document.querySelector('.toc-backdrop');
     if (!body || !nav) return;
-    var heads = body.querySelectorAll('h2[id]');
-    var nested = false;
-    if (heads.length < 3) {
-      nested = heads.length > 0;
-      heads = body.querySelectorAll('h2[id], h3[id]');
-    }
+    var FIG = '.mviz, .cs-stage, .pv, .gv, .vx-fig, .mermaid, figure, [data-toc]';
+    var isHead = function (el) { return /^H[234]$/.test(el.tagName); };
+    var nodes = Array.prototype.slice.call(
+      body.querySelectorAll('h2[id], h3[id], h4[id], ' + FIG + ', p > img, p > a > img, :scope > svg, code.language-mermaid')
+    ).map(function (el) {
+      /* A mermaid block is still its source <pre> here; the renderer keeps the id. */
+      return el.matches('code.language-mermaid') && !el.parentElement.hasAttribute('data-toc') ? el.parentElement : el;
+    }).filter(function (el) {
+      if (isHead(el)) return true;
+      if (el.getAttribute('data-toc') === '') return false;
+      var outer = el.parentElement.closest(FIG);
+      if (outer && body.contains(outer)) return false;
+      if (el.tagName === 'IMG') {
+        var p = el.closest('p');
+        return !p.textContent.trim() && p.querySelector('img') === el;
+      }
+      return !el.matches('code');
+    });
+    var heads = nodes.filter(isHead);
     if (heads.length < 3) return;
+    var top = Math.min.apply(null, heads.map(function (h) { return +h.tagName[1]; }));
+
+    function figName(el) {
+      var t = el.getAttribute('data-toc') || el.getAttribute('aria-label');
+      var by = !t && el.getAttribute('aria-labelledby');
+      var byEl = by && document.getElementById(by.split(' ')[0]);
+      if (byEl) t = byEl.textContent;
+      var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+      if (!t && img) t = img.getAttribute('alt');
+      if (!t) {
+        var title = el.querySelector('.gv-title, .pv-title, .mv-title');
+        t = title && title.textContent;
+      }
+      return (t || '').trim() || 'Diagram';
+    }
+
     var list = nav.querySelector('ol');
-    var links = [];
-    heads.forEach(function (h) {
+    var entries = [];
+    var depth = -1;  /* -1 until the first heading: a diagram above it sits at the top level */
+    var figs = 0;
+    nodes.forEach(function (el) {
+      var fig = !isHead(el);
       var li = document.createElement('li');
-      if (nested && h.tagName === 'H3') li.className = 'toc-sub';
       var a = document.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = h.textContent;
+      if (fig) {
+        li.className = 'toc-fig';
+        li.setAttribute('data-depth', String(Math.min(depth + 1, 2)));
+        if (!el.id) {
+          do { figs++; } while (document.getElementById('fig-' + figs));
+          el.id = 'fig-' + figs;
+        }
+        var name = document.createElement('span');
+        name.textContent = figName(el);
+        a.title = name.textContent;
+        a.appendChild(name);
+      } else {
+        depth = Math.min(+el.tagName[1] - top, 2);
+        li.setAttribute('data-depth', String(depth));
+        a.textContent = el.textContent;
+      }
+      a.href = '#' + el.id;
       li.appendChild(a);
       list.appendChild(li);
-      links.push(a);
+      entries.push({ el: el, fig: fig, a: a });
     });
+    var links = entries.map(function (e) { return e.a; });
     nav.hidden = false;
     fab.hidden = false;
     document.body.classList.add('has-toc');
 
     var queued = false;
+    var shown = -1;
     function mark() {
       queued = false;
       var line = window.innerHeight * 0.3;
       var current = -1;
-      heads.forEach(function (h, i) {
-        if (h.getBoundingClientRect().top <= line) current = i;
+      entries.forEach(function (e, i) {
+        /* Mermaid swaps its source block for the drawing; follow the id to the new node */
+        if (!e.el.isConnected) e.el = document.getElementById(e.el.id) || e.el;
+        var r = e.el.getBoundingClientRect();
+        if (e.fig ? r.height && r.top <= line && r.bottom > line : r.top <= line) current = i;
       });
       links.forEach(function (a, i) {
         a.classList.toggle('is-current', i === current);
         if (i === current) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });
+      /* Keep the highlighted entry in sight when the list is taller than the sidebar */
+      var cur = links[current];
+      if (cur && current !== shown && nav.scrollHeight > nav.clientHeight + 4) {
+        if (cur.offsetTop < nav.scrollTop + 24 || cur.offsetTop + cur.offsetHeight > nav.scrollTop + nav.clientHeight - 24) {
+          nav.scrollTop = cur.offsetTop - nav.clientHeight / 3;
+        }
+      }
+      shown = current;
     }
     window.addEventListener('scroll', function () {
       if (!queued) { queued = true; requestAnimationFrame(mark); }

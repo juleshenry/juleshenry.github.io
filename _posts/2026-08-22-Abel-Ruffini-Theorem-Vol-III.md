@@ -44,6 +44,8 @@ $$
 
 This is a **homomorphism** $S_n\to\lbrace+1,-1\rbrace$: $\mathrm{sgn}(\sigma\tau)=\mathrm{sgn}(\sigma)\,\mathrm{sgn}(\tau)$. A transposition sends $\Delta$ to $-\Delta$, so $\mathrm{sgn}$ of a transposition is $-1$. (An *adjacent* transposition flips exactly one factor; a non-adjacent one, such as $(1\,3)$ in $S_4$, flips an odd number of factors. Either way the overall sign is $-1$.) Therefore $\mathrm{sgn}(\sigma)=(-1)^m$ whenever $\sigma$ is a product of $m$ transpositions. The number $m$ is not unique, but its *parity* is. See [parity of a permutation](https://en.wikipedia.org/wiki/Parity_of_a_permutation) for the inversion-count, adjacent-transposition, and cycle-structure proofs that these notions coincide.
 
+### The alternating group
+
 The even permutations form a subgroup, the **alternating group** $A_n=\ker\mathrm{sgn}$: exactly the permutations sent to $+1$. It has index $2$ in $S_n$ (two cosets, even and odd), hence order $n!/2$ for $n\ge 2$. The odd permutations are the other coset $A_n\cdot(1\,2)$; they do not form a subgroup, because odd times odd is even.
 
 A $k$-cycle $(a_1\,a_2\,\cdots\,a_k)$ is a product of $k-1$ transpositions, for instance
@@ -75,7 +77,7 @@ A simple group cannot be peeled into a smaller layer plus a quotient. Solvable g
 Contrast $S_4$, which *can* be peeled: $\lbrace 1\rbrace\trianglelefteq V_4\trianglelefteq A_4\trianglelefteq S_4$, with abelian (in fact cyclic, after one refinement) quotients.
 
 <p style="text-align:center;">
-  <img src="/blog/assets/2026/abel-ruffini/lattice-s4-s5.png" alt="Solvable chain of S4 versus the dead-end chain of S5 through A5" style="max-width:100%;">
+  <img src="/blog/assets/2026/abel-ruffini/lattice-s4-s5.png" alt="Solvable chain of S4 versus the dead-end chain of S5 through A5" style="max-width:100%;" data-toc="Chains of S4 and S5">
 </p>
 
 ## $A_5$ is simple
@@ -91,6 +93,8 @@ $$
 when $\lbrace a,b\rbrace\cap\lbrace c,d\rbrace=\emptyset$. So products of two transpositions are products of $3$-cycles.
 
 **(ii) All $3$-cycles are conjugate in $A_n$ for $n\ge 5$.** In $S_n$, any two $3$-cycles are conjugate: if $\sigma=(1\,2\,3)$ then $\tau\sigma\tau^{-1}=(\tau(1)\,\tau(2)\,\tau(3))$. For $n\ge 5$ there are two unused letters, say $4$ and $5$. If the conjugating $\tau$ is odd, replace it by $\tau'=\tau\cdot(4\,5)$. Then $\tau'$ is even, so lies in $A_n$, and $\tau'\sigma(\tau')^{-1}=\tau\sigma\tau^{-1}$ because $(4\,5)$ does not meet $\lbrace 1,2,3\rbrace$. Thus conjugacy of $3$-cycles still happens *inside* $A_n$.
+
+### Producing a 3-cycle
 
 **(iii) Any nontrivial normal subgroup $N\trianglelefteq A_n$ ($n\ge 5$) contains a $3$-cycle.** Take $\sigma\in N$, $\sigma\neq\mathrm{id}$. Because $N$ is normal, every $A_n$-conjugate of $\sigma$ is in $N$, and so is every commutator $\tau\sigma\tau^{-1}\sigma^{-1}$. We check $n=5$. The cycle types of non-identity elements of $A_5$ are $3$-cycles, products of two disjoint transpositions, and $5$-cycles. The first is already a $3$-cycle. The other two are handled by an explicit conjugation:
 
@@ -129,6 +133,8 @@ in which each quotient $G_{i+1}/G_i$ is abelian. (For finite groups one may equi
 
 The picture is a stack of commutative layers. Each radical step $F(\sqrt[n]{a})/F$, once the $n$th roots of unity are present, has cyclic Galois group: one commutative layer. A nested-radical formula is a finite stack of such layers, so the Galois group of a polynomial solvable by radicals must be a group that *can be built by stacking abelian pieces*. That is the name. $S_3$ can (cyclic of order $3$, then $C_2$). $A_5$ cannot: it is simple, so the only stack is $\lbrace 1\rbrace\trianglelefteq A_5$, a single non-abelian layer.
 
+### Small symmetric groups
+
 **$S_2$, $S_3$, $S_4$ are solvable.**
 
 - $S_2\cong C_2$, already abelian.
@@ -136,6 +142,8 @@ The picture is a stack of commutative layers. Each radical step $F(\sqrt[n]{a})/
 - $\lbrace 1\rbrace\trianglelefteq V_4 \trianglelefteq A_4 \trianglelefteq S_4$, where $V_4=\lbrace\mathrm{id},(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\rbrace$ is the Klein four-group, abelian of order $4$. Quotients: $C_2\times C_2$, $C_3$, $C_2$.
 
 $V_4$ is normal in $S_4$ because conjugation preserves cycle type, and the three non-identity elements of $V_4$ are *all* the products of two disjoint transpositions in $S_4$. So $S_4$ permutes those three elements among themselves and leaves $V_4$ invariant. The quotient $A_4/V_4$ has order $3$, hence is cyclic. This is the group-theoretic shadow of Ferrari’s method: the resolvent cubic of a quartic realizes the quotient $S_4\to S_3\cong S_4/V_4$, and solving that cubic (solvable, because $S_3$ is) is the step that reduces a quartic to nested quadratics.
+
+### Five or more letters
 
 **$S_n$ is not solvable for $n\ge 5$.** Two facts, connected. First: for $n\ge 5$, $A_n$ is the unique nontrivial proper normal subgroup of $S_n$. So in any normal series from $\lbrace 1\rbrace$ up to $S_n$ (dropping repeats), the term just below $S_n$ is either $\lbrace 1\rbrace$, leaving the non-abelian quotient $S_n$, or $A_n$: $\lbrace 1\rbrace\trianglelefteq\cdots\trianglelefteq A_n\trianglelefteq S_n$. Second: $A_n$ is simple, so the term just below $A_n$ is $\lbrace 1\rbrace$, and the factor $A_n$ is not abelian. There is no analogue of $V_4$ sitting normally inside $A_5$. That is the group-theoretic half of Abel–Ruffini, stated before we have fields. The rest of the series ([Vol. IV](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-IV) through [Vol. VI](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-VI)) is the identification: a radical formula produces a solvable group of symmetries of the root family, and the general quintic’s group is $S_5$. Then $S_5$ is too big.
 

@@ -55,6 +55,8 @@ $$
 
 The rates $1/(1+v_i)$ are *decreasing* in $i$: small $v$ is the high-value real estate. Given a decreasing sequence of rates and upper bounds on the *cumulative* densities, you extract the most $f$ by filling each cumulative budget as soon as it opens: spend as much as you are allowed at the highest remaining rate.
 
+## From buckets to an integral
+
 A three-bucket cash register, before the symbols. Rates $1 \ge 0.8 \ge 0.5$, and you may spend at most density $0.5$ at the top rate, at most $0.7$ in the first two buckets combined, at most $1$ in all three. Fill high-rate first: $0.5$ at rate $1$, then the newly unlocked $0.2$ at rate $0.8$, then the remaining $0.3$ at rate $0.5$. Revenue $0.50+0.16+0.15=0.81$. Any other allocation is worse. That is the paper's rearrangement lemma, in English.
 
 <details class="pv-ex"><summary><strong>Check yourself.</strong> Why is "any other allocation worse"? Try moving $0.1$ of density from the rate-$0.8$ bucket to the rate-$0.5$ bucket.</summary>
@@ -80,6 +82,8 @@ $$
 $$
 
 The derivative of $\sqrt{v}$ is $\frac12 v^{-1/2} = 1/(2\sqrt{v})$: the extra packing room unlocked at level $v$ is $dv/(2\sqrt{v})$. Near $v=0$ the integrand (the white curve in the figure above) blows up like $1/(2\sqrt{v})$. Do not panic: $\int_0^1 v^{-1/2}\,dv = 2$ is finite, so the singularity is integrable.
+
+## Finite bucket sums
 
 A coarse numerical check, four buckets, left endpoints:
 
@@ -149,6 +153,8 @@ The sum $0.848$ is a coarse overestimate of $\pi/4 \approx 0.785$, as a left Rie
   draw();
 })();
 </script>
+
+## Substitution and the arctangent
 
 Now the integral, by substitution. Set $u = \sqrt{v}$, so $v = u^2$ and $dv = 2u\, du$. The limits stay $0$ to $1$, and the $2u$ in the numerator cancels the $2\sqrt{v}=2u$ in the denominator:
 
@@ -227,6 +233,7 @@ graph TD
     style E fill:#38bdf8,color:#000
     style G fill:#38bdf8,color:#000
 ```
+{: data-toc="Case split on the prime 2"}
 
 ![The four numbers that run the argument](/blog/assets/2025/primitivos/constants.png)
 

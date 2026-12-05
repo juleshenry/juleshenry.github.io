@@ -170,13 +170,15 @@ By compactness of $[0,1]$ (Vol. I), chop time into finitely many pieces, each of
 
 **Homotopy lifting.** The same argument lifts homotopies. Chop the square $[0,1]\times[0,1]$ into a grid fine enough that each small square lands in one small arc (compactness again), then lift the small squares one at a time, row by row. Each new square meets what is already lifted along its left and bottom edges, a connected set, and that pins down which copy of the arc it must use.
 
+## Degree of a loop
+
 Now define the **degree** of a loop $\gamma$ at $p(0)$ to be $\tilde\gamma(1)$. It is an integer, because $p(\tilde\gamma(1))=\gamma(1)=p(0)$. A homotopy of loops lifts to a homotopy of lifts, along which the endpoint moves continuously in $p^{-1}(p(0))=\mathbb{Z}$. By Vol. I's corollary, it cannot move. So:
 
 $$\deg:\pi_1(S^1)\xrightarrow{\ \cong\ }\mathbb{Z}.$$
 
 (An **isomorphism** of groups, written $\cong$, is a bijection that respects the products; isomorphic groups are the same group with the elements renamed. Here $\deg$ respects products because the lift of $\gamma$ followed by $\delta$ is $\tilde\gamma$ followed by $\tilde\delta+\deg\gamma$. It is onto because $t\mapsto p(nt)$ has degree $n$, and one-to-one because two loops with the same lift endpoint have lifts related by a straight-line homotopy in the convex set $\mathbb{R}$, which projects down.)
 
-<div id="ev-lift" class="cs-stage" style="height:460px;">
+<div id="ev-lift" class="cs-stage" style="height:460px;" data-toc="Lifting a circle loop to the line">
   <div class="cs-hud cs-hud-tl" id="ev-lift-hud"></div>
   <div class="cs-hud cs-hud-tr"><span style="color:#6fa8f0;">loop in S¹</span><br><span style="color:#f08a5d;">its lift to ℝ</span><br><span style="color:#e0e0e0;">● integers</span></div>
   <div class="cs-ctrl">
@@ -252,6 +254,8 @@ CS.mount({
 });
 </script>
 
+## Winding number
+
 The **winding number** of a loop $\gamma$ in $\mathbb{R}^2\setminus\lbrace 0\rbrace$ is the degree of $\gamma/\lVert\gamma\rVert$, a loop on the unit circle. The straight-line homotopy $(1-s)\gamma+s\,\gamma/\lVert\gamma\rVert$ never hits $0$, so $\mathbb{R}^2\setminus\lbrace 0\rbrace$ and $S^1$ have the same loops up to homotopy: $\pi&#95;{1}(\mathbb{R}^2\setminus\lbrace 0\rbrace)\cong\mathbb{Z}$. That is the missing proof for the first widget.
 
 Keep this pattern in mind; it is the core of [Vol. V](/blog/2026/08/17/circling-the-sphere-Vol-V) in miniature. A covering map $E\to B$ with discrete fibre $F$, the preimage of a point (here $\mathbb{R}\to S^1$, fibre $\mathbb{Z}$), plus the fact that $E$ has no interesting loops, computes the loops of $B$ from the points of $F$.
@@ -262,7 +266,7 @@ Keep this pattern in mind; it is the core of [Vol. V](/blog/2026/08/17/circling-
 {: #the-sphere}
 Now go up a dimension. Take a loop on $S^2$. If it misses some point $q$, then it lives in $S^2\setminus\lbrace q\rbrace$, and **stereographic projection** from $q$ is a homeomorphism $S^2\setminus\lbrace q\rbrace\to\mathbb{R}^2$. From the north pole it sends $(x,y,z)$ to $\bigl(x/(1-z),\,y/(1-z)\bigr)$, the point where the line from the pole through $(x,y,z)$ meets the plane $z=0$. In $\mathbb{R}^2$ the straight-line homotopy shrinks the loop to a point. Project back.
 
-<div id="ev-s2loop" class="cs-stage" style="height:440px;">
+<div id="ev-s2loop" class="cs-stage" style="height:440px;" data-toc="Loop shrinking on the punctured sphere">
   <div class="cs-hud cs-hud-tl" id="ev-s2-hud"></div>
   <div class="cs-hud cs-hud-tr"><span style="color:#f08a5d;">● removed points</span><br><span style="color:#e0a526;">the loop</span></div>
   <div class="cs-ctrl">

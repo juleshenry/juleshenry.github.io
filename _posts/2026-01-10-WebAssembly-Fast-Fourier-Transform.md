@@ -115,6 +115,7 @@ end
 
 Note over Mem: heap_ptr reset between benchmark runs
 ```
+{: data-toc="Bump allocation in the schoolbook loop"}
 
 Every iteration of the loop allocates three new chunks. The old ones? Left behind. Orphaned. The bump allocator marches forward until you tell it to go home.
 
@@ -198,6 +199,7 @@ end
 
 Note over Mem: heap_ptr reset between benchmark runs
 ```
+{: data-toc="Bump allocation in the Karatsuba recursion"}
 
 ### What Wasmatsuba proves
 
@@ -299,7 +301,9 @@ Measured time per multiply, log-log. The FFT line is the pure FFT kernel at ever
 
 The scaling tells the whole story. From 128 kbit to 32 Mbit the fitted exponents are **V8 1.18, WASM Karatsuba 1.59, WASM FFT 1.08**. Karatsuba runs parallel to V8's Karatsuba and Toom-3, then falls away from V8's FFT. Only the WASM FFT bends below V8. At 32 Mbit, Karatsuba is 98× slower than the WASM FFT.
 
-**Correctness.** All 1,336 test products matched V8 exactly, up to 1M limbs. The tests cover every size from 1 to 80 limbs; $2^p-1$, $2^p$, $2^p+1$ and $1.37 \cdot 2^p$ for $p = 7$ to $16$; and 262,144, 777,777 and 1,048,576 limbs, with random and all-ones operands. Adversarial inputs, with every balanced digit maximal and the same sign, blow the rounding budget on the first try. The rounding-error check rejected every one, and each came out exact after one retry, or two at 1M limbs (458 ms).
+### Correctness
+
+All 1,336 test products matched V8 exactly, up to 1M limbs. The tests cover every size from 1 to 80 limbs; $2^p-1$, $2^p$, $2^p+1$ and $1.37 \cdot 2^p$ for $p = 7$ to $16$; and 262,144, 777,777 and 1,048,576 limbs, with random and all-ones operands. Adversarial inputs, with every balanced digit maximal and the same sign, blow the rounding budget on the first try. The rounding-error check rejected every one, and each came out exact after one retry, or two at 1M limbs (458 ms).
 
 ### Fine print
 

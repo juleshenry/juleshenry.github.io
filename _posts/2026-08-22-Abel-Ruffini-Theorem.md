@@ -213,6 +213,8 @@ for n in (2, 3, 4, 5):
 
 For $S_5$, the set of single commutators already has size $60$, so here it equals the group it generates. That group is $A_5$, the even permutations, and its commutators are $A_5$ again. It never shrinks, which is the lemma above seen from a computer.
 
+## Commutator chains by degree
+
 - **Degree 2:** $S_2\to\lbrace 1\rbrace$ in one step. Commutators already fix both roots, so nothing rules out depth $1$, and the quadratic formula has depth $1$.
 - **Degree 3:** $S_3\to A_3\to\lbrace 1\rbrace$. One layer of commutators still moves the roots, since $[(1\,2),(1\,3)]$ is a $3$-cycle, so no depth-$1$ formula exists. Two layers kill everything. So the formula needs a root inside a root, and Cardano's cube root of a square root is exactly that.
 - **Degree 4:** $S_4\to A_4\to V_4\to\lbrace 1\rbrace$, where $V_4$ consists of the three double transpositions and the identity. Two $3$-cycles in $S_4$ share at least two letters, and their commutator lands in $V_4$, which is commutative. Two layers still move the roots and a third kills everything. So the quartic needs depth $3$, and depth $3$ suffices: each root is built by arithmetic from square roots of the roots of a resolvent cubic, which Cardano solves at depth $2$.

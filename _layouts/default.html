@@ -115,6 +115,8 @@
         const pre = code.parentElement;
         const container = document.createElement('div');
         container.className = 'mermaid';
+        // Keep the id the contents panel gave the block, so its link still lands
+        if (pre.id) container.id = pre.id;
         container.textContent = code.textContent;
         pre.parentNode.replaceChild(container, pre);
       }
