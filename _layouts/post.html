@@ -95,12 +95,27 @@ layout: default
   {%- endunless %}
 </article>
 {%- unless page.redirect_to %}
-<nav class="post-toc" aria-label="Contents" hidden>
-  <p class="post-toc-label">Contents</p>
+<nav class="post-toc" id="post-toc" aria-label="Contents" hidden>
+  <div class="post-toc-head">
+    <p class="post-toc-label">Contents</p>
+    <button class="post-toc-close" type="button" aria-label="Close contents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
   <ol></ol>
+  <div class="post-toc-foot">
+    <button class="drv-all" type="button" hidden></button>
+    <a class="post-toc-top" href="#main_content">Back to top</a>
+  </div>
 </nav>
 {%- endunless %}
 </div>
+{%- unless page.redirect_to %}
+<button class="toc-fab" type="button" aria-controls="post-toc" aria-expanded="false" aria-label="Contents" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+<div class="toc-backdrop" hidden></div>
+{%- endunless %}
 {%- unless page.redirect_to %}
 <script>
   /* A link to #cite (the "Cite" pill on a post card) opens the citation. */
@@ -111,19 +126,62 @@ layout: default
     window.addEventListener('hashchange', openCite);
   })();
 
-  /* Contents sidebar: the post's top-level section headings (h2, or h3 when a
-     post starts its sections at '##'), with the section being read highlighted. */
+  /* Derivations: <details class="derivation"> boxes, closed by default so the
+     post reads at the level of its claims. A link into one opens it, printing
+     opens them all, and "Show derivations" in the contents panel flips every box. */
+  var derivations = Array.prototype.slice.call(document.querySelectorAll('.post details.derivation'));
+  (function () {
+    if (!derivations.length) return;
+    function openTarget() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var target = id && document.getElementById(id);
+      var box = target && target.closest('details.derivation');
+      if (box && !box.open) {
+        box.open = true;
+        requestAnimationFrame(function () { target.scrollIntoView(); });
+      }
+    }
+    openTarget();
+    window.addEventListener('hashchange', openTarget);
+    derivations.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        /* Figures size themselves on resize; a box opening changes the room they have. */
+        if (d.open) window.dispatchEvent(new Event('resize'));
+      });
+    });
+    var wasOpen = [];
+    window.addEventListener('beforeprint', function () {
+      wasOpen = derivations.map(function (d) { return d.open; });
+      derivations.forEach(function (d) { d.open = true; });
+    });
+    window.addEventListener('afterprint', function () {
+      derivations.forEach(function (d, i) { d.open = wasOpen[i]; });
+    });
+  })();
+
+  /* Contents: the post's section headings, with the section being read
+     highlighted. Normally the h2s; a post with fewer than three of them (it
+     starts its sections at '##', or opens with a single '#') lists h2 and h3
+     together, the h3s indented under their h2. A sidebar on wide screens;
+     below that, a drawer behind the [>] button. */
   (function () {
     var body = document.querySelector('.post');
     var nav = document.querySelector('.post-toc');
+    var fab = document.querySelector('.toc-fab');
+    var backdrop = document.querySelector('.toc-backdrop');
     if (!body || !nav) return;
     var heads = body.querySelectorAll('h2[id]');
-    if (!heads.length) heads = body.querySelectorAll('h3[id]');
+    var nested = false;
+    if (heads.length < 3) {
+      nested = heads.length > 0;
+      heads = body.querySelectorAll('h2[id], h3[id]');
+    }
     if (heads.length < 3) return;
     var list = nav.querySelector('ol');
     var links = [];
     heads.forEach(function (h) {
       var li = document.createElement('li');
+      if (nested && h.tagName === 'H3') li.className = 'toc-sub';
       var a = document.createElement('a');
       a.href = '#' + h.id;
       a.textContent = h.textContent;
@@ -132,7 +190,9 @@ layout: default
       links.push(a);
     });
     nav.hidden = false;
+    fab.hidden = false;
     document.body.classList.add('has-toc');
+
     var queued = false;
     function mark() {
       queued = false;
@@ -143,12 +203,66 @@ layout: default
       });
       links.forEach(function (a, i) {
         a.classList.toggle('is-current', i === current);
+        if (i === current) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
       });
     }
     window.addEventListener('scroll', function () {
       if (!queued) { queued = true; requestAnimationFrame(mark); }
     }, { passive: true });
     mark();
+
+    /* Drawer (narrow screens only: the button is hidden where the sidebar shows) */
+    var root = document.documentElement;
+    var wide = window.matchMedia('(min-width: 80rem)');
+    function isOpen() { return root.classList.contains('toc-open'); }
+    function setOpen(open, returnFocus) {
+      if (open === isOpen()) return;
+      root.classList.toggle('toc-open', open);
+      fab.setAttribute('aria-expanded', String(open));
+      fab.setAttribute('aria-label', open ? 'Close contents' : 'Contents');
+      if (open) {
+        backdrop.hidden = false;
+        var cur = nav.querySelector('a.is-current') || links[0];
+        nav.scrollTop = cur.offsetTop - nav.clientHeight / 2;
+        requestAnimationFrame(function () { cur.focus({ preventScroll: true }); });
+      } else {
+        backdrop.hidden = true;
+        if (returnFocus) fab.focus();
+      }
+    }
+    fab.addEventListener('click', function () { setOpen(!isOpen(), true); });
+    backdrop.addEventListener('click', function () { setOpen(false, true); });
+    nav.querySelector('.post-toc-close').addEventListener('click', function () { setOpen(false, true); });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false, false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) setOpen(false, true);
+    });
+    var onWide = function () { if (wide.matches) setOpen(false, false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    else wide.addListener(onWide);
+
+    /* "Show derivations": one switch for every derivation box, kept in step when
+       boxes are opened or closed one at a time. */
+    var all = nav.querySelector('.drv-all');
+    if (!derivations.length) return;
+    function sync() {
+      var every = derivations.every(function (d) { return d.open; });
+      all.textContent = every
+        ? 'Hide derivations'
+        : 'Show derivations (' + derivations.length + ')';
+      all.setAttribute('aria-pressed', String(every));
+    }
+    all.hidden = false;
+    all.addEventListener('click', function () {
+      var open = all.getAttribute('aria-pressed') !== 'true';
+      derivations.forEach(function (d) { d.open = open; });
+      sync();
+    });
+    derivations.forEach(function (d) { d.addEventListener('toggle', sync); });
+    sync();
   })();
 </script>
 {%- endunless %}

@@ -62,7 +62,10 @@ The theorem below is from [Math.StackExchange 3075225](https://math.stackexchang
 
 **Theorem.** Let $p\ge 5$ be prime, and let $f\in\mathbb{Q}[x]$ be irreducible of degree $p$, with exactly $p-2$ real roots (hence exactly one conjugate pair of non-real roots). Then $\mathrm{Gal}(f/\mathbb{Q})\cong S_p$.
 
-*Proof.* Let $E\subset\mathbb{C}$ be a splitting field, $G=\mathrm{Gal}(E/\mathbb{Q})\le S_p$.
+<details class="derivation" markdown="1">
+<summary>Proof: find a p-cycle and a transposition</summary>
+
+Let $E\subset\mathbb{C}$ be a splitting field, $G=\mathrm{Gal}(E/\mathbb{Q})\le S_p$.
 
 A group **acts** on a set if it permutes the set in a way compatible with the group law; the action is **transitive** if there is a single orbit: any point can be sent to any other. Irreducibility means all roots look algebraically interchangeable: the group $G$ acts transitively on them. The orbit has size $p$, so by the orbit-stabilizer theorem $p$ divides $\lvert G\rvert=[E:\mathbb{Q}]$ (equivalently: adjoining one root gives a subfield of degree $p$, and the tower law makes $p$ divide $[E:\mathbb{Q}]$). Cauchy’s theorem: a finite group whose order is divisible by a prime $p$ contains an element of order $p$. The only elements of order $p$ in $S_p$ are $p$-cycles (a product of disjoint cycles has order the lcm of the lengths, and $p$ is prime). So $G$ contains a $p$-cycle.
 
@@ -77,6 +80,8 @@ $$
 $$
 
 indices modulo $p$ in $\lbrace 1,\ldots,p\rbrace$. Adjacent transpositions generate $S_p$, as recorded at the end of [Vol. III](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-III). Hence $G=S_p$.
+
+</details>
 
 The hypothesis that $p$ is prime was used twice: to guarantee that an element of order $p$ is a single $p$-cycle, and to guarantee that the power of that cycle sending $1$ to $2$ is still a $p$-cycle. For composite degree the lemma fails: $(1\,3)$ and $(1\,2\,3\,4)$ generate a subgroup of $S_4$ of order $8$. Prime degree plus a transposition is a sledgehammer.
 

@@ -123,7 +123,10 @@ A polynomial is **separable** if its irreducible factors have distinct roots in 
 
 A finite extension with these properties is called **Galois**. Conversely, every finite Galois extension is the splitting field of a separable polynomial. The induction for (1) below is the standard one, discussed at [Math.StackExchange 962898](https://math.stackexchange.com/questions/962898/on-a-proof-that-the-splitting-field-of-a-separable-polynomial-is-galois).
 
-*Why $\lvert \mathrm{Aut}(E/F)\rvert=[E:F]$.* Always $\lvert \mathrm{Aut}(E/F)\rvert\le [E:F]$: an $F$-automorphism is determined by where it sends a primitive element (or, inductively, a sequence of adjoined roots), and each minimal polynomial has at most its degree many roots in $E$. For a splitting field of a separable $f$, each such choice *extends*. This is the **isomorphism-extension theorem**, which we use as a standard fact rather than prove: an $F$-isomorphism between two fields extends to an isomorphism of splitting fields of the same separable polynomial. Induct on the number of roots of $f$ outside $F$. If $f$ already splits in $F$, then $E=F$ and both sides are $1$. Otherwise let $\alpha$ be a root of an irreducible factor $p$ of $f$, of degree $d\ge 2$. There are $d$ distinct $F$-embeddings $F(\alpha)\to E$, one per root of $p$. Each extends to an automorphism of $E$ because $E$ is still a splitting field of $f$ over $F(\alpha)$. By induction $\lvert \mathrm{Aut}(E/F(\alpha))\rvert=[E:F(\alpha)]$. Restriction to $F(\alpha)$ maps $\mathrm{Aut}(E/F)$ onto the $d$ embeddings, and each fiber is a coset of $\mathrm{Aut}(E/F(\alpha))$. Counting:
+<details class="derivation" markdown="1">
+<summary>Why |Aut(E/F)| = [E:F]</summary>
+
+Always $\lvert \mathrm{Aut}(E/F)\rvert\le [E:F]$: an $F$-automorphism is determined by where it sends a primitive element (or, inductively, a sequence of adjoined roots), and each minimal polynomial has at most its degree many roots in $E$. For a splitting field of a separable $f$, each such choice *extends*. This is the **isomorphism-extension theorem**, which we use as a standard fact rather than prove: an $F$-isomorphism between two fields extends to an isomorphism of splitting fields of the same separable polynomial. Induct on the number of roots of $f$ outside $F$. If $f$ already splits in $F$, then $E=F$ and both sides are $1$. Otherwise let $\alpha$ be a root of an irreducible factor $p$ of $f$, of degree $d\ge 2$. There are $d$ distinct $F$-embeddings $F(\alpha)\to E$, one per root of $p$. Each extends to an automorphism of $E$ because $E$ is still a splitting field of $f$ over $F(\alpha)$. By induction $\lvert \mathrm{Aut}(E/F(\alpha))\rvert=[E:F(\alpha)]$. Restriction to $F(\alpha)$ maps $\mathrm{Aut}(E/F)$ onto the $d$ embeddings, and each fiber is a coset of $\mathrm{Aut}(E/F(\alpha))$. Counting:
 
 $$
 \lvert \mathrm{Aut}(E/F)\rvert = d\cdot [E:F(\alpha)] = [F(\alpha):F]\,[E:F(\alpha)] = [E:F],
@@ -131,9 +134,21 @@ $$
 
 where the last equality is the tower law, proved at the start of [Vol. V](/blog/2026/08/22/Abel-Ruffini-Theorem-Vol-V). That proof is plain linear algebra and uses no result from this volume, so the forward reference is not circular.
 
-*Why the fixed field is $F$.* Let $F'$ be the fixed field of $G=\mathrm{Aut}(E/F)$. Then $F\subset F'\subset E$, and $G=\mathrm{Aut}(E/F')$. But $E$ is still a splitting field of the same separable $f$ over $F'$, so $\lvert \mathrm{Aut}(E/F')\rvert=[E:F']$. Combined with $\lvert \mathrm{Aut}(E/F)\rvert=[E:F]$ we get $[E:F']=[E:F]$, hence $F'=F$.
+</details>
 
-*Normality.* If an irreducible $p\in F[x]$ has one root $\alpha\in E$, then any other root $\beta\in\mathbb{C}$ of $p$ is the image of $\alpha$ under an $F$-embedding $F(\alpha)\to\mathbb{C}$. By the isomorphism-extension theorem that embedding extends to an embedding $E\to\mathbb{C}$, which permutes the roots of $f$ and so maps $E=F(r_1,\ldots,r_n)$ onto itself; thus $\beta\in E$.
+<details class="derivation" markdown="1">
+<summary>Why the fixed field is F</summary>
+
+Let $F'$ be the fixed field of $G=\mathrm{Aut}(E/F)$. Then $F\subset F'\subset E$, and $G=\mathrm{Aut}(E/F')$. But $E$ is still a splitting field of the same separable $f$ over $F'$, so $\lvert \mathrm{Aut}(E/F')\rvert=[E:F']$. Combined with $\lvert \mathrm{Aut}(E/F)\rvert=[E:F]$ we get $[E:F']=[E:F]$, hence $F'=F$.
+
+</details>
+
+<details class="derivation" markdown="1">
+<summary>Why E/F is normal</summary>
+
+If an irreducible $p\in F[x]$ has one root $\alpha\in E$, then any other root $\beta\in\mathbb{C}$ of $p$ is the image of $\alpha$ under an $F$-embedding $F(\alpha)\to\mathbb{C}$. By the isomorphism-extension theorem that embedding extends to an embedding $E\to\mathbb{C}$, which permutes the roots of $f$ and so maps $E=F(r_1,\ldots,r_n)$ onto itself; thus $\beta\in E$.
+
+</details>
 
 ## Two examples, now with groups
 

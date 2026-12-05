@@ -16,7 +16,7 @@ Then open `http://localhost:4000`. To check a build without touching the repo, p
 | Path | What it is |
 |---|---|
 | `_posts/` | Every post. Stubs with `redirect_to:` forward to wherever the post moved and are hidden from the index. |
-| `_layouts/default.html`, `_layouts/post.html` | Page shell (top bar, author sidebar, footer) and post template (contents sidebar, citation). |
+| `_layouts/default.html`, `_layouts/post.html` | Page shell (top bar, author sidebar, footer) and post template (contents sidebar, or a drawer behind the [>] button on narrower screens; derivation boxes; citation). |
 | `_includes/sidebar.html` | The author box on every page; name, role, bio, location and school come from `_config.yml`. |
 | `_layouts/series.html`, `blog/series/` | One landing page per series: blurb, prerequisites, volumes with their descriptions and reading times. |
 | `_includes/series-cards.html` | One card per series (figure, blurb, every volume) on the home page. |
@@ -95,6 +95,26 @@ Do not add a "Next" link or a volume list at the end of a volume. The post templ
 - Start sections at `#`. It renders as `<h2>`, because the post title is the page's only `<h1>`. Posts that start at `##` are styled to look the same.
 - Inline math is `$…$` and is read as Markdown before MathJax sees it, so a few sequences need a safe spelling: `\lbrace`/`\rbrace` for set braces, `\lvert`/`\rvert` for bars, `^{\ast}` for a star, `\cr` for a row break. Display math is `$$…$$` with a blank line on each side.
 - Mermaid and Three.js load only on pages that use them (a ```` ```mermaid ```` block, or a figure that references `THREE`).
+
+### Derivations
+
+Put a proof or a long calculation in a box that starts closed, so the post reads at the level of its claims and a reader opens only the steps they want. State the result outside the box; put the argument inside:
+
+```markdown
+<div class="ev-def"><strong>Theorem.</strong> $\pi_k(S^n)=0$ for $k&lt;n$.</div>
+
+<details class="derivation" markdown="1">
+<summary>Proof: chop the cube, then miss a point</summary>
+
+Ordinary Markdown and math, as many paragraphs and display equations as needed. $\square$
+
+</details>
+```
+
+- `markdown="1"` and the blank lines around the body are required, or the inside is not read as Markdown.
+- The summary is one line saying what is derived: `Proof: …`, `Derivation: …`, `Sketch: …`, `Why …`. It is plain HTML, so keep math in it to Unicode (τ, ⇒) or simple `$…$`.
+- Leave out the old `*Proof.*` lead-in; the summary replaces it.
+- When a post has at least one box, the contents panel gets a "Show derivations (n)" switch that opens or closes them all. A link to an anchor inside a box opens it, and printing opens every box.
 
 ## Projects page
 

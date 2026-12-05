@@ -26,6 +26,9 @@ The product is ordinary multiplication when both factors are finite, and a produ
 
 ## Proof, finite case
 
+<details class="derivation" markdown="1">
+<summary>Proof: multiply the two bases</summary>
+
 Let $d=[L:K]$ and $e=[M:L]$, both finite. Choose a basis $\lbrace u_1,\ldots,u_d\rbrace$ of $L$ as a $K$-vector space, and a basis $\lbrace w_1,\ldots,w_e\rbrace$ of $M$ as an $L$-vector space. The claim is that the $de$ products $\lbrace u_m w_n\rbrace$ form a basis of $M$ over $K$.
 
 **They span.** Take $x\in M$. Write $x=\sum_{n=1}^e a_n w_n$ with $a_n\in L$. Write each $a_n=\sum_{m=1}^d b_{m,n} u_m$ with $b_{m,n}\in K$. Then
@@ -39,6 +42,8 @@ $$
 Hence $[M:K]=de$.
 
 (The infinite case is the same argument with bases indexed by sets $A$ and $B$; the product basis is indexed by $A\times B$.)
+
+</details>
 
 ## What the formula forbids
 
@@ -92,9 +97,19 @@ A chain of fields $F=F_0\subset F_1\subset\cdots\subset F_k=E$ with each $F_{i+1
 
 This is the heart of Abel–Ruffini, and a complete proof is a chapter of a Galois-theory book. What follows is the shape of the argument, not a substitute for that chapter.
 
-*Sketch, radicals $\Rightarrow$ solvable group.* A radical expression determines a radical tower. Insert roots of unity at the bottom so that each step splits some $x^{n_i}-a_i$, then adjoin the conjugates of each radical; this keeps it a radical tower and makes its top field $M$ Galois over $F$. Each refined step is then abelian (cyclotomic) or cyclic (Kummer). The correspondence turns the field tower into a chain of subgroups of $\mathrm{Gal}(M/F)$ with abelian quotients, so $\mathrm{Gal}(M/F)$ is solvable. The splitting field $E$ of $f$ lies in $M$ and is Galois over $F$, so $\mathrm{Gal}(E/F)\cong\mathrm{Gal}(M/F)/\mathrm{Gal}(M/E)$ is a quotient of a solvable group, hence solvable.
+<details class="derivation" markdown="1">
+<summary>Sketch: radicals ⇒ solvable group</summary>
 
-*Sketch, solvable group $\Rightarrow$ radicals.* If $\mathrm{Gal}(E/F)$ is solvable, refine the series to cyclic quotients of prime order. After a cyclotomic base change, Kummer realizes each cyclic step as a pure radical extension. The roots then lie in a radical tower.
+A radical expression determines a radical tower. Insert roots of unity at the bottom so that each step splits some $x^{n_i}-a_i$, then adjoin the conjugates of each radical; this keeps it a radical tower and makes its top field $M$ Galois over $F$. Each refined step is then abelian (cyclotomic) or cyclic (Kummer). The correspondence turns the field tower into a chain of subgroups of $\mathrm{Gal}(M/F)$ with abelian quotients, so $\mathrm{Gal}(M/F)$ is solvable. The splitting field $E$ of $f$ lies in $M$ and is Galois over $F$, so $\mathrm{Gal}(E/F)\cong\mathrm{Gal}(M/F)/\mathrm{Gal}(M/E)$ is a quotient of a solvable group, hence solvable.
+
+</details>
+
+<details class="derivation" markdown="1">
+<summary>Sketch: solvable group ⇒ radicals</summary>
+
+If $\mathrm{Gal}(E/F)$ is solvable, refine the series to cyclic quotients of prime order. After a cyclotomic base change, Kummer realizes each cyclic step as a pure radical extension. The roots then lie in a radical tower.
+
+</details>
 
 Ruffini assumed the radicals in a putative formula already lived *inside* the splitting field. That is an extra assumption, and it can fail. Cardano’s formula for $x^3-15x-20$ extracts cube roots of $10\pm 5i$, which do not lie in the splitting field over $\mathbb{Q}$ (the three roots are real). Abel’s theorem on natural irrationalities repairs the general-coefficient case; Galois’ criterion repairs all cases.
 

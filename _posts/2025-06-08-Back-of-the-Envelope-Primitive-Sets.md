@@ -70,7 +70,12 @@ Unique factorization gives a lemma we will need in [Vol. III](/blog/2025/06/08/B
 
 <div class="pv-def"><strong>Euclid's lemma.</strong> If $a$ divides a product $bc$ and $\gcd(a,b)=1$, then $a$ divides $c$.</div>
 
-**Proof.** Write $bc = ak$. By unique factorization, every prime of $a$ appears in $bc$ with at least its exponent in $a$. None of those primes appear in $b$, because $a$ and $b$ are coprime, so their whole exponent in $bc$ comes from $c$. Thus every prime of $a$ appears in $c$ with at least its exponent in $a$, and $a$ divides $c$.
+<details class="derivation" markdown="1">
+<summary>Proof of Euclid's lemma</summary>
+
+Write $bc = ak$. By unique factorization, every prime of $a$ appears in $bc$ with at least its exponent in $a$. None of those primes appear in $b$, because $a$ and $b$ are coprime, so their whole exponent in $bc$ comes from $c$. Thus every prime of $a$ appears in $c$ with at least its exponent in $a$, and $a$ divides $c$.
+
+</details>
 
 Three bookkeeping functions come from the factorization.
 

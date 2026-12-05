@@ -142,7 +142,10 @@ $$
 
 or in matrix form, $\mathbf{x} = \frac{1}{N} \overline{F_N} \mathbf{X}$ where $\overline{F_N}$ is the matrix with entries $\omega_N^{-jk}$: the same as $F_N$ but with $\omega$ replaced by $\omega^{-1} = \overline{\omega}$ (the complex conjugate). So $F_N^{-1} = \frac{1}{N} \overline{F_N}$. In other words, **the inverse DFT is computed by the same algorithm as the forward DFT**, just with every power of $\omega$ conjugated and the output scaled by $1/N$. Any fast algorithm for the forward DFT is therefore also a fast algorithm for the inverse.
 
-**Proof of inversion.** We need to verify that $\frac{1}{N}\overline{F_N} F_N = I_N$, i.e., that for all $j$ and $\ell$:
+<details class="derivation" markdown="1">
+<summary>Proof of inversion: a geometric series</summary>
+
+We need to verify that $\frac{1}{N}\overline{F_N} F_N = I_N$, i.e., that for all $j$ and $\ell$:
 
 $$
 \frac{1}{N} \sum_{k=0}^{N-1} \omega^{-jk} \omega^{k\ell} = \frac{1}{N} \sum_{k=0}^{N-1} \omega^{k(\ell - j)} = \begin{cases} 1 & \text{if } j = \ell \\ 0 & \text{if } j \neq \ell \end{cases}
@@ -155,6 +158,8 @@ $$
 $$
 
 since $\omega^N = 1$ by definition. $\blacksquare$
+
+</details>
 
 ---
 

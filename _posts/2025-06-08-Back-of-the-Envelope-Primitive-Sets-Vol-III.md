@@ -187,7 +187,10 @@ Now the lemma as stated, on a primitive pair whose territories do *not* meet: $\
 
 A same-largest-prime illustration, again not primitive: $\lbrace 9,27\rbrace$. Both have $P=3$, and $81 = 9\cdot 9 = 27\cdot 3$, where both cofactors use only primes $\ge 3$, so $81 \in L_9 \cap L_{27}$. The smaller power of $3$ divides the larger. That is the case $P(a) = P(a')$ of the proof.
 
-**Proof.** Suppose $n \in L_a \cap L_{a'}$ with $a \neq a'$ both in $A$. Write $n = a\cdot s = a'\cdot s'$, where every prime factor of $s$ is $\ge P(a)$ and every prime factor of $s'$ is $\ge P(a')$. Swap names if needed so that $P(a) \le P(a')$.
+<details class="derivation" markdown="1">
+<summary>Proof: Euclid's lemma, in two cases</summary>
+
+Suppose $n \in L_a \cap L_{a'}$ with $a \neq a'$ both in $A$. Write $n = a\cdot s = a'\cdot s'$, where every prime factor of $s$ is $\ge P(a)$ and every prime factor of $s'$ is $\ge P(a')$. Swap names if needed so that $P(a) \le P(a')$.
 
 If $s' = 1$, then $n = a'$, so $a$ divides $a'$, contradicting primitivity.
 
@@ -197,6 +200,8 @@ Now suppose $s' > 1$. Every prime factor of $a$ is $\le P(a) \le P(a')$, and eve
 - If $P(a) = P(a') = p$, write $a = p^{\alpha} m$ and $a' = p^{\beta} m'$ with $p$ dividing neither $m$ nor $m'$. Then $m$ and $m'$ are built from primes $< p$, while $s$ and $s'$ are built from primes $\ge p$. From $p^{\alpha} m s = p^{\beta} m' s'$ we get that $m$ divides $m' s'$ (as $p \nmid m$). But $m$ shares no primes with $s'$, so Euclid again: $m$ divides $m'$. The same argument the other way gives $m'$ divides $m$. Thus $m = m'$, and $a, a'$ are $p^{\alpha} m$ and $p^{\beta} m$: the one with the smaller exponent divides the other. Contradiction.
 
 So no such $n$ exists. $\blacksquare$
+
+</details>
 
 In the prefix language the proof is one line: if one word begins with both $a$ and $a'$, one of the two is a prefix of the other, and a prefix of a factorization is a divisor. The argument used only finite arithmetic (unique factorization and Euclid's lemma): not density, not the infinitude of the primes, nothing else. It is the engine of everything that follows.
 

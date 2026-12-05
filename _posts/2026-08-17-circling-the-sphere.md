@@ -292,7 +292,12 @@ It looks like a crack in the space. $\varnothing$ and $X$ are always both; call 
 
 **Theorem.** The interval $[0,1]$ is connected.
 
-*Proof.* Suppose $A\subseteq[0,1]$ is clopen and contains $0$; we show $A=[0,1]$. Let $s=\sup\lbrace x: [0,x]\subseteq A\rbrace$, the least upper bound of that set: the smallest number that is $\ge$ every element of it. It need not belong to the set (the least upper bound of $[0,1)$ is $1$), and every nonempty set of reals with an upper bound has one, because the real line has no gaps. Because $A$ is closed, it contains the limit point $s$, so $[0,s]\subseteq A$. Because $A$ is open (in $[0,1]$), if $s&lt;1$ some interval $[s,s+\varepsilon)$ also lies in $A$, contradicting the choice of $s$. So $s=1$ and $A=[0,1]$. If instead $0\notin A$, apply the argument to the complement, which is also clopen. $\square$
+<details class="derivation" markdown="1">
+<summary>Proof: follow the least upper bound</summary>
+
+Suppose $A\subseteq[0,1]$ is clopen and contains $0$; we show $A=[0,1]$. Let $s=\sup\lbrace x: [0,x]\subseteq A\rbrace$, the least upper bound of that set: the smallest number that is $\ge$ every element of it. It need not belong to the set (the least upper bound of $[0,1)$ is $1$), and every nonempty set of reals with an upper bound has one, because the real line has no gaps. Because $A$ is closed, it contains the limit point $s$, so $[0,s]\subseteq A$. Because $A$ is open (in $[0,1]$), if $s&lt;1$ some interval $[s,s+\varepsilon)$ also lies in $A$, contradicting the choice of $s$. So $s=1$ and $A=[0,1]$. If instead $0\notin A$, apply the argument to the complement, which is also clopen. $\square$
+
+</details>
 
 This is the completeness of the real numbers, wearing a topological hat. It is the single fact on which the rest of the series leans.
 
@@ -425,7 +430,12 @@ Now the payoff, in three lines.
 
 **Theorem.** The continuous image of a connected space is connected.
 
-*Proof.* If $f:X\to Y$ is continuous and onto (we may take $Y$ to be the image) and $B\subseteq Y$ is clopen, then $f^{-1}(B)$ is clopen in $X$ (preimages respect complements). If $X$ is connected, $f^{-1}(B)$ is $\varnothing$ or $X$, so $B$ is $\varnothing$ or $Y$. $\square$
+<details class="derivation" markdown="1">
+<summary>Proof: pull a clopen set back</summary>
+
+If $f:X\to Y$ is continuous and onto (we may take $Y$ to be the image) and $B\subseteq Y$ is clopen, then $f^{-1}(B)$ is clopen in $X$ (preimages respect complements). If $X$ is connected, $f^{-1}(B)$ is $\varnothing$ or $X$, so $B$ is $\varnothing$ or $Y$. $\square$
+
+</details>
 
 **Corollary (intermediate value theorem).** A continuous $f:[0,1]\to\mathbb{R}$ takes every value between $f(0)$ and $f(1)$. (Otherwise a missed value $c$ splits the image into the clopen pieces below and above $c$.)
 

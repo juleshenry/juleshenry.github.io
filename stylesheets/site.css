@@ -1347,9 +1347,98 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
   height: auto;
 }
 
-/* Contents sidebar, filled in by the script in _layouts/post.html. Shown only
-   where there is room for a third column; the in-post contents boxes some
-   series carry stand in for it below that. */
+/* Derivations: a proof or a long calculation in a box that starts closed, so
+   a post can be read at the level of its claims and opened where the reader
+   wants the detail. Authored as <details class="derivation" markdown="1">
+   with a <summary> naming what is derived (see README). */
+.post details.derivation {
+  margin: 1.5em 0;
+  padding: 0 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg-raise);
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+.post details.derivation > summary {
+  position: relative;
+  display: block;
+  margin-inline: -1.1rem;
+  padding: 0.7rem 4.25rem 0.7rem 2.35rem;
+  border-radius: 9px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.post details.derivation > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The chevron: points right when closed, down when open */
+.post details.derivation > summary::before {
+  content: '';
+  position: absolute;
+  left: 1.1rem;
+  top: calc(0.7rem + 0.69rem);
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  transform: translate(-25%, -50%) rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.post details.derivation[open] > summary::before {
+  transform: translate(0, -75%) rotate(45deg);
+}
+
+.post details.derivation > summary::after {
+  content: 'Show';
+  position: absolute;
+  right: 1.1rem;
+  top: calc(0.7rem + 0.69rem);
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.post details.derivation[open] > summary::after {
+  content: 'Hide';
+}
+
+@media (hover: hover) {
+  .post details.derivation > summary:hover {
+    background: var(--blue-tint);
+  }
+}
+
+.post details.derivation[open] {
+  padding-bottom: 0.9rem;
+  border-color: var(--rule-strong);
+  background: var(--bg);
+}
+
+.post details.derivation[open] > summary {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 9px 9px 0 0;
+}
+
+.post details.derivation > :last-child {
+  margin-bottom: 0;
+}
+
+/* Contents, filled in by the script in _layouts/post.html. A sidebar where
+   there is room for a third column; below that, a drawer that slides in from
+   the left behind the [>] button. */
 .post-toc {
   display: none;
   position: sticky;
@@ -1364,13 +1453,24 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
   line-height: 1.4;
 }
 
-.post-toc-label {
+.post-toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-bottom: 0.5rem;
+}
+
+.post-toc-label {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink);
+}
+
+.post-toc-close {
+  display: none;
 }
 
 .post-toc ol {
@@ -1397,6 +1497,118 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
   font-weight: 600;
 }
 
+.post-toc .toc-sub a {
+  padding-left: 1.4rem;
+  font-size: 0.95em;
+}
+
+.post-toc-foot {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.drv-all {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--blue-line);
+  border-radius: 999px;
+  background: var(--blue-tint);
+  color: var(--blue);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.drv-all:hover {
+  border-color: #93c5fd;
+  background: #dbeafe;
+  color: var(--blue-dark);
+}
+
+.drv-all[aria-pressed="true"] {
+  border-color: var(--rule-strong);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.post-toc-top {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.post-toc-top:hover {
+  color: var(--blue);
+}
+
+/* The [>] button that opens the drawer, pinned to the bottom-left corner */
+.toc-fab {
+  position: fixed;
+  z-index: 35;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--blue);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14), 0 1px 2px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toc-fab[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .toc-fab:hover {
+    border-color: var(--blue-line);
+    background: var(--blue-tint);
+  }
+}
+
+.toc-fab:active {
+  background: var(--blue-tint);
+}
+
+.toc-fab svg,
+.post-toc-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  background: rgba(15, 23, 42, 0.38);
+  animation: toc-fade 0.2s ease;
+}
+
+.toc-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes toc-fade {
+  from { opacity: 0; }
+}
+
 @media (min-width: 80rem) {
   .has-toc .post-grid {
     grid-template-columns: minmax(0, var(--measure)) 13rem;
@@ -1409,6 +1621,105 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
   .has-toc .post .pv-toc,
   .has-toc .post .cs-toc {
     display: none;
+  }
+
+  .toc-fab,
+  .toc-backdrop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 79.99rem) {
+  .has-toc .post-toc {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    align-self: stretch;
+    width: min(20rem, 86vw);
+    max-height: none;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
+    font-size: 0.95rem;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .toc-open .post-toc {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+  }
+
+  html.toc-open {
+    overflow: hidden;
+  }
+
+  .has-toc .post-toc ol {
+    gap: 0.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .has-toc .post-toc a {
+    padding: 0.5rem 0.7rem;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .has-toc .post-toc .toc-sub a {
+    padding-left: 1.6rem;
+  }
+
+  .has-toc .post-toc a.is-current {
+    background: var(--blue-tint);
+  }
+
+  .post-toc-close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .post-toc-close:hover {
+    background: var(--bg-raise);
+    color: var(--ink);
+  }
+
+  .has-toc .post-toc-foot {
+    margin-top: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .drv-all {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .post-toc-top {
+    padding-block: 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  /* Keep the last line of a post clear of the [>] button */
+  .has-toc .post-foot {
+    padding-bottom: 2.5rem;
   }
 }
 
@@ -1772,6 +2083,30 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
     font-size: 0.86em;
   }
 
+  .post details.derivation {
+    padding-inline: 0.9rem;
+  }
+
+  .post details.derivation > summary {
+    margin-inline: -0.9rem;
+    padding: 0.75rem 3.6rem 0.75rem 2.1rem;
+  }
+
+  .post details.derivation > summary::before {
+    left: 0.9rem;
+    top: calc(0.75rem + 0.69rem);
+  }
+
+  .post details.derivation > summary::after {
+    right: 0.9rem;
+    top: calc(0.75rem + 0.69rem);
+  }
+
+  .post details.derivation pre {
+    margin-inline: -0.9rem;
+    padding-inline: 0.9rem;
+  }
+
   .post th,
   .post td {
     padding: 0.5em 0.6em;
@@ -1886,8 +2221,10 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
   .site-foot,
   .post-foot,
   .post-toc,
+  .toc-fab,
+  .toc-backdrop,
   .skip-link {
-    display: none;
+    display: none !important;
   }
 
   .page {

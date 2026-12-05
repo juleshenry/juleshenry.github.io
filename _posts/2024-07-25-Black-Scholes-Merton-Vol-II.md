@@ -318,6 +318,9 @@ $$
 \int_{\ln K}^{\infty}\frac{e^{y}}{s\sqrt{2\pi}}\exp\Bigl(-\frac12\Bigl(\frac{y-m}{s}\Bigr)^2\Bigr)\,dy.
 $$
 
+<details class="derivation" markdown="1">
+<summary>Derivation: complete the square in the exponent</summary>
+
 The exponent is $y-(y-m)^2/(2s^2)$. Expand and complete the square, the same move as $\mathbb{E}[e^{aZ}]$:
 
 $$
@@ -333,6 +336,8 @@ y - \frac{(y-m)^2}{2s^2}
 \;=\;
 -\frac{\bigl(y-(m+s^2)\bigr)^2}{2s^2} + m + \frac{s^2}{2}.
 $$
+
+</details>
 
 The constant $m+s^2/2$ comes out. What remains is a normal density with mean $m+s^2$ and variance $s^2$, truncated at $\ln K$:
 

@@ -161,7 +161,12 @@ wraps the line around the circle infinitely often. It is a **covering map**: eve
 
 **Path lifting.** For every path $\gamma$ in $S^1$ starting at $p(0)$ there is exactly one path $\tilde\gamma$ in $\mathbb{R}$ with $\tilde\gamma(0)=0$ and $p\circ\tilde\gamma=\gamma$.
 
-*Why.* By compactness of $[0,1]$ (Vol. I), chop time into finitely many pieces, each of which $\gamma$ maps into one small arc. Over a small arc, the covering is a stack of copies, and you have no choice but to stay on the copy you started in. Glue the pieces. $\square$
+<details class="derivation" markdown="1">
+<summary>Proof: why every path lifts, and only one way</summary>
+
+By compactness of $[0,1]$ (Vol. I), chop time into finitely many pieces, each of which $\gamma$ maps into one small arc. Over a small arc, the covering is a stack of copies, and you have no choice but to stay on the copy you started in. Glue the pieces. $\square$
+
+</details>
 
 **Homotopy lifting.** The same argument lifts homotopies. Chop the square $[0,1]\times[0,1]$ into a grid fine enough that each small square lands in one small arc (compactness again), then lift the small squares one at a time, row by row. Each new square meets what is already lifted along its left and bottom edges, a connected set, and that pins down which copy of the arc it must use.
 
@@ -333,7 +338,12 @@ The argument for $\pi&#95;{1}(S^2)=0$ works word for word in every dimension whe
 
 <div class="ev-def"><strong>Theorem.</strong> $\pi&#95;{k}(S^n)=0$ for $k&lt;n$.</div>
 
-*Proof.* The repair above works in any dimension. Treat $f:S^k\to S^n$ as a map of the cube $[0,1]^k$, and chop the cube into $N^k$ small cubes on each of which $f$ moves less than $\tfrac12$. On each small cube replace $f$ by the polynomial that matches it at the corners and is linear in each coordinate separately, pushed out onto $S^n$. Its values are averages of corner values, all within $\tfrac12$ of $f$, so as before the pushed-out straight-line homotopy joins $f$ to this tame map $\beta$; on the boundary of the big cube every corner value is the base point, so $\beta$ is too. Now cut each small cube into $m^k$ pieces. Each piece lands in a ball of radius $c/m$, so the image of $\beta$ is covered by $N^km^k$ balls of $n$-dimensional volume about $(c/m)^n$ each, a total of order $m^{k-n}$, which goes to $0$ as $m$ grows because $k&lt;n$. So $\beta$ misses a point $q$. Stereographic projection from $q$ carries $S^n\setminus\lbrace q\rbrace$ to $\mathbb{R}^n$, where the straight-line homotopy contracts $f$ (to the base point, if we contract toward it). $\square$
+<details class="derivation" markdown="1">
+<summary>Proof: chop the cube, then miss a point</summary>
+
+The repair above works in any dimension. Treat $f:S^k\to S^n$ as a map of the cube $[0,1]^k$, and chop the cube into $N^k$ small cubes on each of which $f$ moves less than $\tfrac12$. On each small cube replace $f$ by the polynomial that matches it at the corners and is linear in each coordinate separately, pushed out onto $S^n$. Its values are averages of corner values, all within $\tfrac12$ of $f$, so as before the pushed-out straight-line homotopy joins $f$ to this tame map $\beta$; on the boundary of the big cube every corner value is the base point, so $\beta$ is too. Now cut each small cube into $m^k$ pieces. Each piece lands in a ball of radius $c/m$, so the image of $\beta$ is covered by $N^km^k$ balls of $n$-dimensional volume about $(c/m)^n$ each, a total of order $m^{k-n}$, which goes to $0$ as $m$ grows because $k&lt;n$. So $\beta$ misses a point $q$. Stereographic projection from $q$ carries $S^n\setminus\lbrace q\rbrace$ to $\mathbb{R}^n$, where the straight-line homotopy contracts $f$ (to the base point, if we contract toward it). $\square$
+
+</details>
 
 The instance Smale's proof needs, in [Vol. V](/blog/2026/08/17/circling-the-sphere-Vol-V), is
 

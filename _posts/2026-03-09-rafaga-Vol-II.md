@@ -137,7 +137,12 @@ Here is the result that motivates the rest of the thesis.
 <div class="ev-def"><strong>Proposition.</strong> Under MRLR, the implied volatility of a VIX call against the model future is the same at every strike:
 $$\sigma_{\text{imp}}(K) = \sqrt{v/\tau} = \sigma\sqrt{\frac{1-e^{-2\kappa\tau}}{2\kappa\tau}}.$$</div>
 
-*Proof.* The MRLR price is Black's formula with total variance $v$. Setting $\sigma_{\text{imp}}^2\tau = v$ reproduces it at every strike, and the inversion is unique. $\square$
+<details class="derivation" markdown="1">
+<summary>Proof: invert Black's formula</summary>
+
+The MRLR price is Black's formula with total variance $v$. Setting $\sigma_{\text{imp}}^2\tau = v$ reproduces it at every strike, and the inversion is unique. $\square$
+
+</details>
 
 A log-normal model has a flat smile. Now look at the market. Below is the implied volatility of the October 2026 VIX calls with a live bid and open interest, strikes up to 50, against the parity future $F = 17.59$: grey bars run from bid to ask. (The three lines are the calibrated models of [Vol. V](/blog/2026/03/09/rafaga-Vol-V); ignore them for now. The dotted MRLR line rises only because it is drawn against the market future, not its own.)
 

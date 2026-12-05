@@ -97,7 +97,12 @@ $$
 
 **Claim.** Every value of a formula of depth at most $k$ returns to itself after every loop in $\Gamma_k$.
 
-*Proof, by induction on $k$.* Depth $0$ is done. Suppose the claim holds up to depth $k$. A depth-$(k+1)$ formula is built by arithmetic from depth-$\le k$ pieces and radicals $\sqrt[n]{R}$ whose radicands $R$ have depth $\le k$. Every loop in $\Gamma_{k+1}$ is a concatenation of loops in $\Gamma_k$ and their reverses. By induction, each of those returns every value of the depth-$\le k$ pieces, so the concatenation does too. That leaves the new radicals. Take $\gamma,\delta\in\Gamma_k$ and follow a value of $R$. By induction it returns after $\gamma$ and after $\delta$. So along $[\gamma,\delta]$ it traces four closed curves in $\mathbb{C}\setminus\lbrace 0\rbrace$, and each segment starts from exactly the configuration that $\gamma$ started from. The four windings are $w(\gamma)$, $w(\delta)$, $-w(\gamma)$, $-w(\delta)$, which sum to $0$. So each value of $\sqrt[n]{R}$ returns, exactly as at depth $1$. $\square$
+<details class="derivation" markdown="1">
+<summary>Proof, by induction on the depth</summary>
+
+Depth $0$ is done. Suppose the claim holds up to depth $k$. A depth-$(k+1)$ formula is built by arithmetic from depth-$\le k$ pieces and radicals $\sqrt[n]{R}$ whose radicands $R$ have depth $\le k$. Every loop in $\Gamma_{k+1}$ is a concatenation of loops in $\Gamma_k$ and their reverses. By induction, each of those returns every value of the depth-$\le k$ pieces, so the concatenation does too. That leaves the new radicals. Take $\gamma,\delta\in\Gamma_k$ and follow a value of $R$. By induction it returns after $\gamma$ and after $\delta$. So along $[\gamma,\delta]$ it traces four closed curves in $\mathbb{C}\setminus\lbrace 0\rbrace$, and each segment starts from exactly the configuration that $\gamma$ started from. The four windings are $w(\gamma)$, $w(\delta)$, $-w(\gamma)$, $-w(\delta)$, which sum to $0$. So each value of $\sqrt[n]{R}$ returns, exactly as at depth $1$. $\square$
+
+</details>
 
 The claim needs only that every building block other than the roots is continuous and single-valued. So you can add $e^{z}$, $\sin z$, or any other entire function to the toolkit, and the proof goes through unchanged. The obstruction comes from the roots, not from limiting the other operations to arithmetic.
 
@@ -109,7 +114,10 @@ Now look at the roots instead. We want, for every $k$, a loop in $\Gamma_k$ whos
 
 **Lemma.** Every $3$-cycle in $S_5$ is a commutator $aba^{-1}b^{-1}$ of two $3$-cycles $a,b$.
 
-*Proof.* Compose right to left. Take $a=(1\,2\,3)$ and $b=(3\,4\,5)$, so $a^{-1}=(1\,3\,2)$ and $b^{-1}=(3\,5\,4)$. Track each letter through $b^{-1}$, then $a^{-1}$, then $b$, then $a$:
+<details class="derivation" markdown="1">
+<summary>Proof: compute one commutator, then relabel</summary>
+
+Compose right to left. Take $a=(1\,2\,3)$ and $b=(3\,4\,5)$, so $a^{-1}=(1\,3\,2)$ and $b^{-1}=(3\,5\,4)$. Track each letter through $b^{-1}$, then $a^{-1}$, then $b$, then $a$:
 
 $$
 \begin{aligned}
@@ -127,17 +135,24 @@ $$
 
 and $gag^{-1}$ and $gbg^{-1}$ are again $3$-cycles. $\square$
 
+</details>
+
 Notice what the lemma needs: two $3$-cycles that share **exactly one** letter. That takes $3+3-1=5$ letters. With four roots there is no room for it, and this is where degree five first appears.
 
 **Corollary.** For every $k$ and every $3$-cycle $c$, some loop in $\Gamma_k$ has permutation $c$.
 
-*Proof, by induction on $k$.* For $k=0$, Step 1 realizes any permutation. Suppose it holds for $k$. Given $c$, the lemma gives $3$-cycles $a,b$ with $c=aba^{-1}b^{-1}$. By induction there are loops $\gamma,\delta\in\Gamma_k$ with $\pi(\gamma)=b^{-1}$ and $\pi(\delta)=a^{-1}$, since inverses of $3$-cycles are $3$-cycles. By Step 1,
+<details class="derivation" markdown="1">
+<summary>Proof, by induction on k</summary>
+
+For $k=0$, Step 1 realizes any permutation. Suppose it holds for $k$. Given $c$, the lemma gives $3$-cycles $a,b$ with $c=aba^{-1}b^{-1}$. By induction there are loops $\gamma,\delta\in\Gamma_k$ with $\pi(\gamma)=b^{-1}$ and $\pi(\delta)=a^{-1}$, since inverses of $3$-cycles are $3$-cycles. By Step 1,
 
 $$
 \pi\bigl([\gamma,\delta]\bigr)=\pi(\delta)^{-1}\pi(\gamma)^{-1}\pi(\delta)\pi(\gamma) = a\,b\,a^{-1}\,b^{-1} = c,
 $$
 
 and $[\gamma,\delta]\in\Gamma_{k+1}$. $\square$
+
+</details>
 
 ---
 

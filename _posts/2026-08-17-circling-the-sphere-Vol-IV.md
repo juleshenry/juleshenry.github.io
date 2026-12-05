@@ -155,7 +155,12 @@ Step through five curves. On the left, $\gamma$ and its unit tangent $\mathbf{T}
 {: #whitney-graustein}
 <div class="ev-def"><strong>Theorem (<a href="https://www.numdam.org/item/CM_1937__4__276_0">Whitney 1937</a>; statement and proof suggested by Graustein).</strong> Two immersions $S^1\to\mathbb{R}^2$ are regularly homotopic if and only if they have the same turning number.</div>
 
-**Why $\tau$ cannot change.** Along a regular homotopy $\gamma&#95;{s}$ the velocity $\gamma&#95;{s}'(t)$ is never zero, so $\mathbf{T}&#95;{s}=\gamma&#95;{s}'/\lVert\gamma&#95;{s}'\rVert$ is defined and depends continuously on $(s,t)$. By the homotopy lifting of [Vol. II](/blog/2026/08/17/circling-the-sphere-Vol-II), its angle $\theta&#95;{s}(t)$ can be chosen continuous in $(s,t)$, so $\tau(\gamma&#95;{s})$ is a continuous function of $s$ with values in $\mathbb{Z}$. By [Vol. I](/blog/2026/08/17/circling-the-sphere), a continuous map from the connected space $[0,1]$ to the discrete space $\mathbb{Z}$ is constant. That is the whole proof, and it uses regularity exactly once: to divide by $\lVert\gamma&#95;{s}'\rVert$.
+<details class="derivation" markdown="1">
+<summary>Proof, first half: why τ cannot change</summary>
+
+Along a regular homotopy $\gamma&#95;{s}$ the velocity $\gamma&#95;{s}'(t)$ is never zero, so $\mathbf{T}&#95;{s}=\gamma&#95;{s}'/\lVert\gamma&#95;{s}'\rVert$ is defined and depends continuously on $(s,t)$. By the homotopy lifting of [Vol. II](/blog/2026/08/17/circling-the-sphere-Vol-II), its angle $\theta&#95;{s}(t)$ can be chosen continuous in $(s,t)$, so $\tau(\gamma&#95;{s})$ is a continuous function of $s$ with values in $\mathbb{Z}$. By [Vol. I](/blog/2026/08/17/circling-the-sphere), a continuous map from the connected space $[0,1]$ to the discrete space $\mathbb{Z}$ is constant. That is the whole proof, and it uses regularity exactly once: to divide by $\lVert\gamma&#95;{s}'\rVert$.
+
+</details>
 
 Drop regularity and the argument breaks, visibly. The family below is a perfectly good homotopy. At one instant its velocity vanishes, and at that instant, and only then, $\tau$ jumps.
 
@@ -246,11 +251,16 @@ Drop regularity and the argument breaks, visibly. The family below is a perfectl
 
 The computation behind the picture: with $z=e^{it}$, $\gamma&#95;{a}=z+az^2$ and $\gamma&#95;{a}'=iz\,(1+2az)$. The factor $iz$ turns once. The factor $1+2az$ winds around $0$ once if $2a>1$ and not at all if $2a<1$. So $\tau=1$ for $a<\tfrac12$, $\tau=2$ for $a>\tfrac12$, and at $a=\tfrac12$ the factor vanishes at $z=-1$, which is $t=\pi$.
 
-**Why equal $\tau$ is enough.** Let $\gamma&#95;{0}$ and $\gamma&#95;{1}$ have the same turning number $\tau$. Rescale both to length $2\pi$ and parametrize by arc length (both steps are regular homotopies), so $\gamma&#95;{j}'(t)=e^{i\theta&#95;{j}(t)}$ with $\theta&#95;{j}(2\pi)-\theta&#95;{j}(0)=2\pi\tau$ for $j=0,1$. Interpolate the *angles*, not the curves: $\theta&#95;{s}=(1-s)\theta&#95;{0}+s\theta&#95;{1}$. Integrating $e^{i\theta&#95;{s}}$ need not give a closed curve, so subtract the average:
+<details class="derivation" markdown="1">
+<summary>Proof, second half: why equal τ is enough</summary>
+
+Let $\gamma&#95;{0}$ and $\gamma&#95;{1}$ have the same turning number $\tau$. Rescale both to length $2\pi$ and parametrize by arc length (both steps are regular homotopies), so $\gamma&#95;{j}'(t)=e^{i\theta&#95;{j}(t)}$ with $\theta&#95;{j}(2\pi)-\theta&#95;{j}(0)=2\pi\tau$ for $j=0,1$. Interpolate the *angles*, not the curves: $\theta&#95;{s}=(1-s)\theta&#95;{0}+s\theta&#95;{1}$. Integrating $e^{i\theta&#95;{s}}$ need not give a closed curve, so subtract the average:
 
 $$\gamma_s(t)=\gamma_s(0)+\int_0^t\bigl(e^{i\theta_s(u)}-c_s\bigr)\,du,\qquad c_s=\frac{1}{2\pi}\int_0^{2\pi}e^{i\theta_s(u)}\,du.$$
 
 Here $\gamma&#95;{s}(0)=(1-s)\gamma&#95;{0}(0)+s\gamma&#95;{1}(0)$, and $\gamma&#95;{s}(2\pi)=\gamma&#95;{s}(0)$ because the integrand averages to zero. The velocity $e^{i\theta&#95;{s}}-c&#95;{s}$ is nonzero as long as $\lvert c&#95;{s}\rvert<1$, and an average of unit vectors has length $1$ only if they all point the same way. When $\tau\neq0$ the angle $\theta&#95;{s}$ must move, since $\theta&#95;{s}(2\pi)-\theta&#95;{s}(0)=2\pi\tau$ for every $s$, so they do not. (When $\tau=0$ one perturbs first to avoid a constant $\theta&#95;{s}$.) At $s=0$ and $s=1$, $c&#95;{s}=0$ because the original curves close up, so the family starts at $\gamma&#95;{0}$ and ends at $\gamma&#95;{1}$.
+
+</details>
 
 So the circle cannot be everted in the plane. Turning it inside out reverses the direction of travel, which sends $\tau=+1$ to $\tau=-1$, and no regular homotopy connects them.
 
